@@ -1,0 +1,102 @@
+<template>
+  <style>
+
+
+#root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#1c1b18;}
+#root *{box-sizing:border-box;}
+.ic{display:block;flex:none}
+.kick{position:absolute;left:144px;top:86px;font-weight:700;font-size:19px;letter-spacing:.16em;color:#9a5b00;white-space:nowrap}
+.h1{position:absolute;left:144px;top:116px;font-family:'EB Garamond',serif;font-weight:600;font-size:62px;line-height:1.1;letter-spacing:-.01em;color:#1c1b18;white-space:nowrap}
+.w,.l{display:inline-block}
+.card{position:absolute;background:#ffffff;border:2px solid #e2ded3;border-radius:20px;box-shadow:0 14px 40px rgba(28,27,24,.08)}
+.cursor{position:absolute;left:0;top:0;width:38px;height:38px;z-index:50}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.tag{position:absolute;display:flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fbefdf;border:2px solid #c8781a;color:#9a5b00;font-weight:700;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+
+
+.s4-node{top:262px;height:206px;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.s4-ib{width:52px;height:52px;border-radius:14px;background:#e5eefa;color:#1f3a6b;display:flex;align-items:center;justify-content:center}
+.s4-node b{font-size:27px;letter-spacing:-.01em;white-space:nowrap}
+.s4-node span{font-size:19px;color:#54524b;line-height:1.35}
+.s4-chips{display:flex;flex-wrap:wrap;gap:8px}
+.s4-chip{height:36px;padding:0 14px;border-radius:999px;background:#f1efe9;border:2px solid #e2ded3;font-size:17px;font-weight:700;color:#1c1b18;display:flex;align-items:center;white-space:nowrap}
+.s4-wire{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.s4-wire path{fill:none;stroke:#2b4f8f;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+.s4-tile{top:512px;width:384px;height:196px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.s4-num{font-family:'EB Garamond',serif;font-weight:600;font-size:86px;line-height:1;color:#1f3a6b;letter-spacing:-.01em}
+.s4-lab{font-size:21px;color:#54524b;white-space:nowrap}
+#s4-chk{left:144px;top:748px;width:1632px;height:206px;padding:30px 40px}
+#s4-chk .t{position:absolute;left:40px;top:34px;font-size:27px;font-weight:700;white-space:nowrap}
+#s4-chk .d{position:absolute;left:40px;top:76px;width:540px;font-size:20px;line-height:1.4;color:#54524b}
+.s4-cit{position:absolute;top:58px;height:60px;display:flex;align-items:center;gap:10px;padding:0 20px;border-radius:14px;font-size:21px;font-weight:700;white-space:nowrap;border:2px solid}
+.s4-ok{background:#e4f4e9;border-color:#a8d5b6;color:#157a3a}
+.s4-q{background:#fdf1dc;border-color:#e9c27f;color:#9a5b00}
+#s4-strike{position:absolute;left:14px;right:14px;top:28px;height:3px;background:#b4302f;transform-origin:0 50%}
+#s4-drop{position:absolute;top:136px;height:38px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;background:#b4302f;color:#fff;font-weight:700;font-size:17px;letter-spacing:.06em;white-space:nowrap}
+#s4-ret{position:absolute;left:640px;top:138px;font-size:17px;color:#6b685f;white-space:nowrap}
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-kick" class="kick">03 · GROUNDED IN THE OFFICIAL TEXT</div>
+    <div id="s4-h1" class="h1"><span class="w">Retrieval</span> <span class="w">first.</span> <span class="w">Then</span> <span class="w">the</span> <span class="w">answer.</span></div>
+    <svg class="s4-wire" viewBox="0 0 1920 1080">
+      <path id="s4-w0" pathLength="1" d="M426 365 H494"/><path id="s4-w1" pathLength="1" d="M780 365 H848"/><path id="s4-w2" pathLength="1" d="M1374 365 H1442"/>
+    </svg>
+    <div id="s4-n0" class="card s4-node" style="left:144px;width:280px"><div class="s4-ib"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><b>Your question</b><span>In any Indian language</span></div>
+    <div id="s4-n1" class="card s4-node" style="left:498px;width:280px"><div class="s4-ib"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><b>PII redaction</b><span>Personal identifiers removed first</span></div>
+    <div id="s4-n2" class="card s4-node" style="left:852px;width:520px"><div class="s4-ib"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><b>Hybrid retrieval</b>
+      <div class="s4-chips"><div class="s4-chip">Exact citation + old/new mapping</div><div class="s4-chip">BM25</div><div class="s4-chip">Embeddings</div><div class="s4-chip">RRF</div></div></div>
+    <div id="s4-n3" class="card s4-node" style="left:1446px;width:330px"><div class="s4-ib" style="background:#e4f4e9;color:#157a3a"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg></div><b>Cited answer</b><span>Each claim cites its source</span></div>
+    <div id="s4-t0" class="card s4-tile" style="left:144px"><div id="s4-v0" class="s4-num">0</div><div class="s4-lab">sections & articles</div></div>
+    <div id="s4-t1" class="card s4-tile" style="left:560px"><div id="s4-v1" class="s4-num">0</div><div class="s4-lab">old → new code mappings</div></div>
+    <div id="s4-t2" class="card s4-tile" style="left:976px"><div id="s4-v2" class="s4-num">0</div><div class="s4-lab">landmark judgments</div></div>
+    <div id="s4-t3" class="card s4-tile" style="left:1392px"><div id="s4-v3" class="s4-num">0</div><div class="s4-lab">how-to guides</div></div>
+    <div id="s4-chk" class="card">
+      <div class="t">Citation check</div>
+      <div class="d">The model may only cite sources it was given. Anything else is removed.</div>
+      <div id="s4-c0" class="s4-cit s4-ok" style="left:640px"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg>[1] BNSS s.173</div>
+      <div id="s4-c1" class="s4-cit s4-ok" style="left:905px"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg>[2] BNSS s.175</div>
+      <div id="s4-c2" class="s4-cit s4-q" style="left:1170px"><span id="s4-qi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>[7] not in sources<div id="s4-strike"></div></div>
+      <div id="s4-ret">Retrieved for this question: sources [1]–[5]</div>
+      <div id="s4-drop" style="left:1170px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>DROPPED</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s4-h1 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.07, ease: "power2.out" }, 0.37);
+    // "Under the hood, retrieval comes first": the pipeline draws left to right
+    tl.fromTo("#s4-n0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.55);
+    tl.fromTo("#s4-w0", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.inOut" }, 0.85);
+    tl.fromTo("#s4-n1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.0);
+    tl.fromTo("#s4-w1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.inOut" }, 1.3);
+    tl.fromTo("#s4-n2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.42);
+    tl.fromTo("#s4-n2 .s4-chip", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.1, ease: "back.out(1.6)" }, 1.75);
+    tl.fromTo("#s4-w2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.inOut" }, 2.15);
+    tl.fromTo("#s4-n3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.3);
+    tl.fromTo("#s4-t0", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 3.25);
+    (function () { const o = { v: 0 }; const el = document.querySelector("#s4-v0");
+      tl.to(o, { v: 5254, duration: 1.3, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString("en-IN"); } }, 3.35); })();
+    tl.fromTo("#s4-t1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 6.13);
+    (function () { const o = { v: 0 }; const el = document.querySelector("#s4-v1");
+      tl.to(o, { v: 1256, duration: 1.3, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString("en-IN"); } }, 6.2299999999999995); })();
+    tl.fromTo("#s4-t2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 8.13);
+    (function () { const o = { v: 0 }; const el = document.querySelector("#s4-v2");
+      tl.to(o, { v: 71, duration: 0.9, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString("en-IN"); } }, 8.23); })();
+    tl.fromTo("#s4-t3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 9.0);
+    (function () { const o = { v: 0 }; const el = document.querySelector("#s4-v3");
+      tl.to(o, { v: 70, duration: 0.9, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString("en-IN"); } }, 9.1); })();
+    // "If the model cites a source it was never given, that citation is dropped."
+    tl.fromTo("#s4-chk", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 10.55);
+    tl.fromTo("#s4-c0", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 10.95);
+    tl.fromTo("#s4-c1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 11.25);
+    tl.fromTo("#s4-ret", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.4);
+    tl.fromTo("#s4-c2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 11.75);
+    tl.fromTo("#s4-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, 13.2);
+    tl.to("#s4-c2", { backgroundColor: "#fbe7e6", borderColor: "#e8a9a8", color: "#b4302f", duration: 0.25, ease: "power2.out" }, 13.2);
+    tl.to("#s4-c2", { opacity: 0.55, y: 6, duration: 0.5, ease: "power2.out" }, 13.55);
+    tl.fromTo("#s4-drop", { opacity: 0, y: -8, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 13.4);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

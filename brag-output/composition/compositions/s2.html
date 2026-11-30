@@ -1,0 +1,157 @@
+<template>
+  <style>
+@font-face{font-family:'Noto Serif Devanagari';font-weight:600;font-style:normal;src:url('assets/fonts/noto-serif-devanagari-600.woff2') format('woff2');}
+
+#root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#1c1b18;}
+#root *{box-sizing:border-box;}
+.ic{display:block;flex:none}
+.kick{position:absolute;left:144px;top:86px;font-weight:700;font-size:19px;letter-spacing:.16em;color:#9a5b00;white-space:nowrap}
+.h1{position:absolute;left:144px;top:116px;font-family:'EB Garamond',serif;font-weight:600;font-size:62px;line-height:1.1;letter-spacing:-.01em;color:#1c1b18;white-space:nowrap}
+.w,.l{display:inline-block}
+.card{position:absolute;background:#ffffff;border:2px solid #e2ded3;border-radius:20px;box-shadow:0 14px 40px rgba(28,27,24,.08)}
+.cursor{position:absolute;left:0;top:0;width:38px;height:38px;z-index:50}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.tag{position:absolute;display:flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fbefdf;border:2px solid #c8781a;color:#9a5b00;font-weight:700;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+
+
+.glow{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle, rgba(200,120,26,.30) 0%, rgba(200,120,26,.12) 35%, rgba(200,120,26,0) 68%)}
+.disc{position:absolute;width:184px;height:184px;border-radius:50%;background:#fff;border:2px solid #e2ded3;box-shadow:0 18px 44px rgba(31,58,107,.16);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.disc img{width:150px;height:150px;display:block}
+.name{position:absolute;left:0;width:1920px;text-align:center;font-family:'EB Garamond',serif;font-weight:600;letter-spacing:-.01em;color:#1f3a6b;white-space:nowrap;line-height:1.05}
+.deva{position:absolute;left:0;width:1920px;text-align:center;font-family:'Noto Serif Devanagari',serif;font-weight:600;color:#9a5b00;white-space:nowrap}
+
+#s2-name{top:404px;font-size:116px}
+#s2-deva{top:544px;font-size:42px}
+#s2-line{position:absolute;left:0;top:640px;width:1920px;text-align:center;font-size:36px;color:#54524b;white-space:nowrap}
+#s2-roles{position:absolute;left:0;top:772px;width:1920px;display:flex;justify-content:center;gap:20px}
+.role{display:flex;align-items:center;gap:12px;height:68px;padding:0 30px;border-radius:999px;background:#fff;border:2px solid #cfc9ba;font-weight:700;font-size:26px;color:#1c1b18;white-space:nowrap;box-shadow:0 8px 22px rgba(28,27,24,.06)}
+.role .ic{color:#1f3a6b}
+#s2-for{position:absolute;left:0;top:730px;width:1920px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.2em;color:#6b685f}
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-glow" class="glow" style="left:580px;top:-80px"></div>
+    <div id="s2-disc" class="disc" style="left:868px;top:208px"><img src="assets/img/logo.png" alt="" /></div>
+    <div id="s2-name" class="name"><span class="l">N</span><span class="l">y</span><span class="l">a</span><span class="l">y</span><span class="l">&nbsp;</span><span class="l">S</span><span class="l">a</span><span class="l">h</span><span class="l">a</span><span class="l">y</span><span class="l">a</span><span class="l">k</span></div>
+    <div id="s2-deva" class="deva">न्याय सहायक</div>
+    <div id="s2-line"><span class="w">AI-assisted</span> <span class="w">access</span> <span class="w">to</span> <span class="w">Indian</span> <span class="w">law</span></div>
+    <div id="s2-for">BUILT FOR</div>
+    <div id="s2-roles">
+      <div id="s2-r0" class="role"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>Citizen</div>
+      <div id="s2-r1" class="role"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg>Advocate</div>
+      <div id="s2-r2" class="role"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>Judge</div>
+      <div id="s2-r3" class="role"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Law student</div>
+      <div id="s2-r4" class="role"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Court admin</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 13.64s (strong cue) - logo lands on the cut
+    tl.fromTo("#s2-glow", { opacity: 0, scale: 0.6 }, { opacity: 0.8, scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+    tl.fromTo("#s2-disc", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.25)" }, 0.02);
+    tl.fromTo("#s2-name .l", { opacity: 0.0, filter: "blur(6px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, stagger: 0.04, ease: "power3.out" }, 0.45);  // "Meet Nyay Sahayak"
+    tl.fromTo("#s2-deva", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.25);
+    tl.fromTo("#s2-line .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 2.2);  // "AI-assisted access to Indian law"
+    tl.fromTo("#s2-for", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 4.5);
+    tl.fromTo("#s2-r0", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 4.8);
+    tl.fromTo("#s2-r1", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 5.85);
+    tl.fromTo("#s2-r2", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 6.62);
+    tl.fromTo("#s2-r3", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 7.2);
+    tl.fromTo("#s2-r4", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 7.9);
+    // audio-reactive (starts after the 0.9s entrance): music RMS (0.1s steps) -> glow presence
+    tl.to("#s2-glow", { opacity: 0.624, scale: 0.978, duration: 0.1, ease: "none" }, 1.00);
+    tl.to("#s2-glow", { opacity: 0.810, scale: 1.018, duration: 0.1, ease: "none" }, 1.10);
+    tl.to("#s2-glow", { opacity: 0.774, scale: 1.011, duration: 0.1, ease: "none" }, 1.20);
+    tl.to("#s2-glow", { opacity: 0.659, scale: 0.986, duration: 0.1, ease: "none" }, 1.30);
+    tl.to("#s2-glow", { opacity: 0.665, scale: 0.987, duration: 0.1, ease: "none" }, 1.40);
+    tl.to("#s2-glow", { opacity: 0.694, scale: 0.993, duration: 0.1, ease: "none" }, 1.50);
+    tl.to("#s2-glow", { opacity: 0.737, scale: 1.003, duration: 0.1, ease: "none" }, 1.60);
+    tl.to("#s2-glow", { opacity: 0.909, scale: 1.040, duration: 0.1, ease: "none" }, 1.70);
+    tl.to("#s2-glow", { opacity: 0.755, scale: 1.006, duration: 0.1, ease: "none" }, 1.80);
+    tl.to("#s2-glow", { opacity: 0.708, scale: 0.996, duration: 0.1, ease: "none" }, 1.90);
+    tl.to("#s2-glow", { opacity: 0.645, scale: 0.983, duration: 0.1, ease: "none" }, 2.00);
+    tl.to("#s2-glow", { opacity: 0.634, scale: 0.980, duration: 0.1, ease: "none" }, 2.10);
+    tl.to("#s2-glow", { opacity: 0.856, scale: 1.029, duration: 0.1, ease: "none" }, 2.20);
+    tl.to("#s2-glow", { opacity: 0.754, scale: 1.006, duration: 0.1, ease: "none" }, 2.30);
+    tl.to("#s2-glow", { opacity: 0.618, scale: 0.977, duration: 0.1, ease: "none" }, 2.40);
+    tl.to("#s2-glow", { opacity: 0.766, scale: 1.009, duration: 0.1, ease: "none" }, 2.50);
+    tl.to("#s2-glow", { opacity: 0.776, scale: 1.011, duration: 0.1, ease: "none" }, 2.60);
+    tl.to("#s2-glow", { opacity: 0.727, scale: 1.000, duration: 0.1, ease: "none" }, 2.70);
+    tl.to("#s2-glow", { opacity: 0.892, scale: 1.036, duration: 0.1, ease: "none" }, 2.80);
+    tl.to("#s2-glow", { opacity: 0.750, scale: 1.006, duration: 0.1, ease: "none" }, 2.90);
+    tl.to("#s2-glow", { opacity: 0.751, scale: 1.006, duration: 0.1, ease: "none" }, 3.00);
+    tl.to("#s2-glow", { opacity: 0.649, scale: 0.983, duration: 0.1, ease: "none" }, 3.10);
+    tl.to("#s2-glow", { opacity: 0.707, scale: 0.996, duration: 0.1, ease: "none" }, 3.20);
+    tl.to("#s2-glow", { opacity: 0.796, scale: 1.016, duration: 0.1, ease: "none" }, 3.30);
+    tl.to("#s2-glow", { opacity: 0.803, scale: 1.017, duration: 0.1, ease: "none" }, 3.40);
+    tl.to("#s2-glow", { opacity: 0.641, scale: 0.982, duration: 0.1, ease: "none" }, 3.50);
+    tl.to("#s2-glow", { opacity: 0.628, scale: 0.979, duration: 0.1, ease: "none" }, 3.60);
+    tl.to("#s2-glow", { opacity: 0.597, scale: 0.972, duration: 0.1, ease: "none" }, 3.70);
+    tl.to("#s2-glow", { opacity: 0.644, scale: 0.982, duration: 0.1, ease: "none" }, 3.80);
+    tl.to("#s2-glow", { opacity: 0.954, scale: 1.050, duration: 0.1, ease: "none" }, 3.90);
+    tl.to("#s2-glow", { opacity: 0.945, scale: 1.048, duration: 0.1, ease: "none" }, 4.00);
+    tl.to("#s2-glow", { opacity: 0.634, scale: 0.980, duration: 0.1, ease: "none" }, 4.10);
+    tl.to("#s2-glow", { opacity: 0.514, scale: 0.954, duration: 0.1, ease: "none" }, 4.20);
+    tl.to("#s2-glow", { opacity: 0.501, scale: 0.951, duration: 0.1, ease: "none" }, 4.30);
+    tl.to("#s2-glow", { opacity: 0.893, scale: 1.037, duration: 0.1, ease: "none" }, 4.40);
+    tl.to("#s2-glow", { opacity: 0.704, scale: 0.995, duration: 0.1, ease: "none" }, 4.50);
+    tl.to("#s2-glow", { opacity: 0.491, scale: 0.949, duration: 0.1, ease: "none" }, 4.60);
+    tl.to("#s2-glow", { opacity: 0.474, scale: 0.945, duration: 0.1, ease: "none" }, 4.70);
+    tl.to("#s2-glow", { opacity: 0.586, scale: 0.970, duration: 0.1, ease: "none" }, 4.80);
+    tl.to("#s2-glow", { opacity: 0.755, scale: 1.007, duration: 0.1, ease: "none" }, 4.90);
+    tl.to("#s2-glow", { opacity: 0.814, scale: 1.019, duration: 0.1, ease: "none" }, 5.00);
+    tl.to("#s2-glow", { opacity: 0.632, scale: 0.980, duration: 0.1, ease: "none" }, 5.10);
+    tl.to("#s2-glow", { opacity: 0.686, scale: 0.992, duration: 0.1, ease: "none" }, 5.20);
+    tl.to("#s2-glow", { opacity: 0.760, scale: 1.008, duration: 0.1, ease: "none" }, 5.30);
+    tl.to("#s2-glow", { opacity: 0.772, scale: 1.010, duration: 0.1, ease: "none" }, 5.40);
+    tl.to("#s2-glow", { opacity: 0.994, scale: 1.059, duration: 0.1, ease: "none" }, 5.50);
+    tl.to("#s2-glow", { opacity: 0.719, scale: 0.999, duration: 0.1, ease: "none" }, 5.60);
+    tl.to("#s2-glow", { opacity: 0.684, scale: 0.991, duration: 0.1, ease: "none" }, 5.70);
+    tl.to("#s2-glow", { opacity: 0.849, scale: 1.027, duration: 0.1, ease: "none" }, 5.80);
+    tl.to("#s2-glow", { opacity: 0.842, scale: 1.026, duration: 0.1, ease: "none" }, 5.90);
+    tl.to("#s2-glow", { opacity: 0.932, scale: 1.045, duration: 0.1, ease: "none" }, 6.00);
+    tl.to("#s2-glow", { opacity: 0.882, scale: 1.034, duration: 0.1, ease: "none" }, 6.10);
+    tl.to("#s2-glow", { opacity: 0.800, scale: 1.016, duration: 0.1, ease: "none" }, 6.20);
+    tl.to("#s2-glow", { opacity: 0.736, scale: 1.002, duration: 0.1, ease: "none" }, 6.30);
+    tl.to("#s2-glow", { opacity: 0.572, scale: 0.967, duration: 0.1, ease: "none" }, 6.40);
+    tl.to("#s2-glow", { opacity: 0.513, scale: 0.954, duration: 0.1, ease: "none" }, 6.50);
+    tl.to("#s2-glow", { opacity: 0.966, scale: 1.053, duration: 0.1, ease: "none" }, 6.60);
+    tl.to("#s2-glow", { opacity: 0.739, scale: 1.003, duration: 0.1, ease: "none" }, 6.70);
+    tl.to("#s2-glow", { opacity: 0.558, scale: 0.964, duration: 0.1, ease: "none" }, 6.80);
+    tl.to("#s2-glow", { opacity: 0.776, scale: 1.011, duration: 0.1, ease: "none" }, 6.90);
+    tl.to("#s2-glow", { opacity: 0.853, scale: 1.028, duration: 0.1, ease: "none" }, 7.00);
+    tl.to("#s2-glow", { opacity: 0.979, scale: 1.055, duration: 0.1, ease: "none" }, 7.10);
+    tl.to("#s2-glow", { opacity: 0.887, scale: 1.035, duration: 0.1, ease: "none" }, 7.20);
+    tl.to("#s2-glow", { opacity: 0.674, scale: 0.989, duration: 0.1, ease: "none" }, 7.30);
+    tl.to("#s2-glow", { opacity: 0.759, scale: 1.007, duration: 0.1, ease: "none" }, 7.40);
+    tl.to("#s2-glow", { opacity: 0.820, scale: 1.021, duration: 0.1, ease: "none" }, 7.50);
+    tl.to("#s2-glow", { opacity: 0.819, scale: 1.020, duration: 0.1, ease: "none" }, 7.60);
+    tl.to("#s2-glow", { opacity: 0.940, scale: 1.047, duration: 0.1, ease: "none" }, 7.70);
+    tl.to("#s2-glow", { opacity: 0.823, scale: 1.021, duration: 0.1, ease: "none" }, 7.80);
+    tl.to("#s2-glow", { opacity: 0.797, scale: 1.016, duration: 0.1, ease: "none" }, 7.90);
+    tl.to("#s2-glow", { opacity: 0.860, scale: 1.029, duration: 0.1, ease: "none" }, 8.00);
+    tl.to("#s2-glow", { opacity: 0.843, scale: 1.026, duration: 0.1, ease: "none" }, 8.10);
+    tl.to("#s2-glow", { opacity: 0.992, scale: 1.058, duration: 0.1, ease: "none" }, 8.20);
+    tl.to("#s2-glow", { opacity: 0.880, scale: 1.034, duration: 0.1, ease: "none" }, 8.30);
+    tl.to("#s2-glow", { opacity: 0.832, scale: 1.023, duration: 0.1, ease: "none" }, 8.40);
+    tl.to("#s2-glow", { opacity: 0.657, scale: 0.985, duration: 0.1, ease: "none" }, 8.50);
+    tl.to("#s2-glow", { opacity: 0.551, scale: 0.962, duration: 0.1, ease: "none" }, 8.60);
+    tl.to("#s2-glow", { opacity: 0.540, scale: 0.960, duration: 0.1, ease: "none" }, 8.70);
+    tl.to("#s2-glow", { opacity: 0.847, scale: 1.027, duration: 0.1, ease: "none" }, 8.80);
+    tl.to("#s2-glow", { opacity: 0.603, scale: 0.973, duration: 0.1, ease: "none" }, 8.90);
+    tl.to("#s2-glow", { opacity: 0.493, scale: 0.949, duration: 0.1, ease: "none" }, 9.00);
+    tl.to("#s2-glow", { opacity: 0.457, scale: 0.941, duration: 0.1, ease: "none" }, 9.10);
+    tl.to("#s2-glow", { opacity: 0.580, scale: 0.968, duration: 0.1, ease: "none" }, 9.20);
+    tl.to("#s2-glow", { opacity: 0.905, scale: 1.039, duration: 0.1, ease: "none" }, 9.30);
+    tl.to("#s2-glow", { opacity: 0.708, scale: 0.996, duration: 0.1, ease: "none" }, 9.40);
+    tl.to("#s2-glow", { opacity: 0.567, scale: 0.966, duration: 0.1, ease: "none" }, 9.50);
+    tl.to("#s2-glow", { opacity: 0.745, scale: 1.004, duration: 0.1, ease: "none" }, 9.60);
+    tl.to("#s2-glow", { opacity: 0.775, scale: 1.011, duration: 0.1, ease: "none" }, 9.70);
+    tl.to("#s2-glow", { opacity: 0.844, scale: 1.026, duration: 0.1, ease: "none" }, 9.80);
+    tl.to("#s2-glow", { opacity: 0.871, scale: 1.032, duration: 0.1, ease: "none" }, 9.90);
+    tl.to("#s2-glow", { opacity: 0.682, scale: 0.991, duration: 0.1, ease: "none" }, 10.00);
+    tl.to("#s2-glow", { opacity: 0.748, scale: 1.005, duration: 0.1, ease: "none" }, 10.10);
+
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

@@ -1,0 +1,92 @@
+<template>
+  <style>
+
+
+#root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#1c1b18;}
+#root *{box-sizing:border-box;}
+.ic{display:block;flex:none}
+.kick{position:absolute;left:144px;top:86px;font-weight:700;font-size:19px;letter-spacing:.16em;color:#9a5b00;white-space:nowrap}
+.h1{position:absolute;left:144px;top:116px;font-family:'EB Garamond',serif;font-weight:600;font-size:62px;line-height:1.1;letter-spacing:-.01em;color:#1c1b18;white-space:nowrap}
+.w,.l{display:inline-block}
+.card{position:absolute;background:#ffffff;border:2px solid #e2ded3;border-radius:20px;box-shadow:0 14px 40px rgba(28,27,24,.08)}
+.cursor{position:absolute;left:0;top:0;width:38px;height:38px;z-index:50}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.tag{position:absolute;display:flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fbefdf;border:2px solid #c8781a;color:#9a5b00;font-weight:700;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+
+
+#s5-win{left:144px;top:214px;width:1632px;height:800px}
+.s5-tab{position:absolute;top:28px;height:46px;padding:0 20px;border-radius:12px;display:flex;align-items:center;font-size:19px;font-weight:700;color:#54524b;background:#f1efe9;border:2px solid #e2ded3;white-space:nowrap}
+.s5-tab.on{background:#1f3a6b;border-color:#1f3a6b;color:#fff}
+.s5-lab{position:absolute;font-size:15px;font-weight:700;letter-spacing:.1em;color:#6b685f;white-space:nowrap}
+#s5-ta{position:absolute;left:40px;top:138px;width:760px;height:452px;border:2px solid #cfc9ba;border-radius:14px;background:#fff;padding:26px 28px}
+#s5-ph{font-size:20px;color:#6b685f}
+#s5-txt{position:absolute;left:28px;top:24px;width:700px;font-size:23px;line-height:1.62;color:#1c1b18}
+#s5-fir{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#fbefdf;color:#9a5b00;font-size:14px;font-weight:700;letter-spacing:.08em;margin-bottom:12px}
+.s5-c{padding:1px 4px;border-radius:6px;background-image:linear-gradient(#f9dfb8,#f9dfb8);background-repeat:no-repeat;background-size:0% 100%;font-weight:700}
+#s5-btn{position:absolute;left:40px;top:616px;height:64px;padding:0 26px;border-radius:14px;background:#1f3a6b;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(31,58,107,.28)}
+#s5-found{position:absolute;left:840px;top:104px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:.1em;color:#6b685f}
+#s5-cnt{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#e5eefa;color:#1f5fae;font-size:16px}
+.s5-row{position:absolute;left:840px;width:752px;height:96px;border:2px solid #e2ded3;border-radius:16px;background:#fff;display:flex;align-items:center;gap:18px;padding:0 24px}
+.s5-old{position:relative;height:46px;padding:0 16px;border-radius:10px;background:#f1efe9;color:#54524b;font-size:21px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.s5-old i{position:absolute;left:10px;right:10px;top:22px;height:2px;background:#54524b;transform-origin:0 50%;display:block}
+.s5-new{height:46px;padding:0 16px;border-radius:10px;background:#1f3a6b;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.s5-ttl{font-size:22px;font-weight:700;color:#1c1b18;white-space:nowrap}
+.s5-ar{color:#c8781a}
+#s5-cor{position:absolute;left:840px;top:480px;width:752px;height:200px;border:2px dashed #e9c27f;border-radius:16px;background:#fffaf2;padding:22px 24px}
+#s5-cor .b{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:#fbefdf;color:#9a5b00;font-size:15px;font-weight:700;letter-spacing:.08em}
+#s5-cor .m{display:flex;align-items:center;gap:14px;margin-top:16px}
+#s5-cor .n{margin-top:12px;font-size:20px;color:#54524b;white-space:nowrap}
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div id="s5-kick" class="kick">04 · IPC → BNS CONVERTER</div>
+    <div id="s5-h1" class="h1"><span class="w">Old</span> <span class="w">citations.</span> <span class="w">New</span> <span class="w">sections.</span></div>
+    <div id="s5-win" class="card">
+      <div class="s5-tab" style="left:40px">Convert a section</div>
+      <div class="s5-tab on" style="left:258px">Convert a document</div>
+      <div class="s5-tab" style="left:500px">Full table</div>
+      <div class="s5-lab" style="left:40px;top:108px">DOCUMENT TEXT</div>
+      <div id="s5-ta">
+        <div id="s5-ph">Paste an FIR, charge sheet or order…</div>
+        <div id="s5-txt"><div id="s5-fir">FIR · ILLUSTRATIVE EXAMPLE</div><br/>The complainant states that the accused took an advance of ₹2,40,000 for a flat that was never delivered, kept the money, and threatened the complainant when asked to return it. Case registered u/s <span id="s5-c0" class="s5-c">420</span>, <span id="s5-c1" class="s5-c">406</span>, <span id="s5-c2" class="s5-c">506</span> IPC.</div>
+      </div>
+      <div id="s5-btn"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>Convert citations</div>
+      <div id="s5-found">CITATIONS FOUND <span id="s5-cnt">3</span></div>
+      <div id="s5-r0" class="s5-row" style="top:146px"><div class="s5-old">IPC 420<i id="s5-s0"></i></div><span class="s5-ar"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="s5-new">BNS 318</div><div class="s5-ttl">Cheating</div></div>
+      <div id="s5-r1" class="s5-row" style="top:254px"><div class="s5-old">IPC 406<i id="s5-s1"></i></div><span class="s5-ar"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="s5-new">BNS 316</div><div class="s5-ttl">Criminal breach of trust</div></div>
+      <div id="s5-r2" class="s5-row" style="top:362px"><div class="s5-old">IPC 506<i id="s5-s2"></i></div><span class="s5-ar"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="s5-new">BNS 351</div><div class="s5-ttl">Criminal intimidation</div></div>
+      <div id="s5-cor"><div class="b"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg>CORRECTED MAPPING</div>
+        <div class="m"><div class="s5-old">IPC 124A</div><span class="s5-ar"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="s5-new">BNS 152</div></div>
+        <div class="n">Sedition is not retained as such.</div></div>
+    </div>
+    <svg id="s5-cur" class="cursor" viewBox="0 0 24 24"><path d="M5 3l12.5 7-5.4 1.7 3.3 6.2-2.7 1.5-3.3-6.2L5 17.5z" fill="#1c1b18" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s5-h1 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.07, ease: "power2.out" }, 0.37);
+    tl.fromTo("#s5-win", { opacity: 0, y: 40, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, 0.3);
+    tl.set(["#s5-txt", "#s5-found", "#s5-r0", "#s5-r1", "#s5-r2", "#s5-cor"], { opacity: 0 }, 0);
+    // "Paste an FIR"
+    tl.to("#s5-ph", { opacity: 0, duration: 0.1 }, 2.75);
+    tl.fromTo("#s5-txt", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 2.8);
+    tl.fromTo("#s5-ta", { borderColor: "#cfc9ba" }, { borderColor: "#2b4f8f", duration: 0.2, yoyo: true, repeat: 1 }, 2.8);
+    tl.fromTo("#s5-cur", { x: 900, y: 760, opacity: 0 }, { x: 900, y: 760, opacity: 1, duration: 0.15, immediateRender: false }, 3.08);
+    tl.to("#s5-cur", { x: 334, y: 864, duration: 0.6, ease: "power2.inOut" }, 3.25);
+    tl.to("#s5-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 3.9);
+    tl.to("#s5-btn", { scale: 1, duration: 0.3, ease: "power3.out" }, 3.98);
+    tl.to("#s5-cur", { opacity: 0, duration: 0.25 }, 4.3);
+    // "every IPC citation is converted to its new BNS section"
+    tl.to(["#s5-c0", "#s5-c1", "#s5-c2"], { backgroundSize: "100% 100%", duration: 0.25, stagger: 0.15, ease: "power2.out" }, 4.1);
+    tl.fromTo("#s5-found", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 4.3);
+    tl.fromTo("#s5-r0", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 4.45);
+    tl.fromTo("#s5-s0", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 4.8);
+    tl.fromTo("#s5-r1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 5.15);
+    tl.fromTo("#s5-s1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 5.5);
+    tl.fromTo("#s5-r2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 5.85);
+    tl.fromTo("#s5-s2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 6.199999999999999);
+    tl.fromTo("#s5-cor", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", immediateRender: false }, 7.1);
+
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

@@ -1,0 +1,208 @@
+<template>
+  <style>
+@font-face{font-family:'Noto Serif Devanagari';font-weight:600;font-style:normal;src:url('assets/fonts/noto-serif-devanagari-600.woff2') format('woff2');}
+
+#root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#1c1b18;}
+#root *{box-sizing:border-box;}
+.ic{display:block;flex:none}
+.kick{position:absolute;left:144px;top:86px;font-weight:700;font-size:19px;letter-spacing:.16em;color:#9a5b00;white-space:nowrap}
+.h1{position:absolute;left:144px;top:116px;font-family:'EB Garamond',serif;font-weight:600;font-size:62px;line-height:1.1;letter-spacing:-.01em;color:#1c1b18;white-space:nowrap}
+.w,.l{display:inline-block}
+.card{position:absolute;background:#ffffff;border:2px solid #e2ded3;border-radius:20px;box-shadow:0 14px 40px rgba(28,27,24,.08)}
+.cursor{position:absolute;left:0;top:0;width:38px;height:38px;z-index:50}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.tag{position:absolute;display:flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fbefdf;border:2px solid #c8781a;color:#9a5b00;font-weight:700;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+
+
+#s3-app{position:absolute;left:144px;top:214px;width:1632px;height:806px;background:#ffffff;border:2px solid #e2ded3;border-radius:22px;box-shadow:0 26px 70px rgba(28,27,24,.13);overflow:hidden}
+#s3-side{position:absolute;left:0;top:0;width:300px;height:806px;border-right:2px solid #e2ded3;padding:22px 16px}
+.s3-brand{display:flex;align-items:center;gap:12px;padding:0 6px 20px}
+.s3-brand img{width:46px;height:46px;border-radius:10px}
+.s3-brand b{display:block;font-size:21px}
+.s3-brand small{display:block;font-family:'Noto Serif Devanagari',serif;font-weight:600;font-size:15px;color:#6b685f}
+.s3-nav{display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;border-radius:10px;font-size:18px;color:#54524b;white-space:nowrap;margin-bottom:3px}
+.s3-nav.on{background:#e5eefa;color:#1f3a6b;font-weight:700}
+.s3-head{font-size:13px;font-weight:700;letter-spacing:.08em;color:#6b685f;padding:14px 12px 6px}
+.s3-help{display:flex;justify-content:space-between;align-items:center;height:42px;padding:0 14px;border-radius:10px;background:#f1efe9;font-size:16px;color:#54524b;margin-top:8px;white-space:nowrap}
+.s3-help b{color:#1f3a6b}
+#s3-top{position:absolute;left:300px;top:0;width:1332px;height:72px;border-bottom:2px solid #e2ded3;display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 28px}
+.s3-sel{display:flex;align-items:center;gap:10px;font-size:16px;color:#6b685f;white-space:nowrap}
+.s3-box{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:10px;border:2px solid #cfc9ba;color:#1c1b18;font-size:17px;background:#fff}
+#s3-lang .s3-box{min-width:300px;justify-content:space-between}
+#s3-dd{position:absolute;left:1086px;top:66px;width:300px;background:#fff;border:2px solid #cfc9ba;border-radius:12px;box-shadow:0 18px 40px rgba(28,27,24,.14);padding:6px;transform-origin:50% 0}
+.s3-opt{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:8px;font-size:17px;color:#1c1b18;white-space:nowrap}
+#s3-hl{position:absolute;left:6px;top:6px;width:284px;height:40px;border-radius:8px;background:#e5eefa}
+#s3-user{position:absolute;right:48px;top:110px;background:#1f3a6b;color:#fff;font-size:22px;padding:14px 22px;border-radius:18px 18px 6px 18px;white-space:nowrap}
+#s3-av{position:absolute;left:348px;top:192px;width:44px;height:44px;border-radius:10px;border:2px solid #e2ded3;overflow:hidden;background:#fff}
+#s3-av{background:#fff url('assets/img/logo.png') center/100% no-repeat}
+#s3-ans{position:absolute;left:412px;top:190px;width:1172px;font-size:22px;line-height:1.55;color:#1c1b18}
+#s3-ans p{margin:0 0 12px}
+#s3-ans b{font-weight:700}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:27px;padding:0 6px;margin:0 2px;border-radius:7px;background:#e5eefa;color:#1f5fae;font-size:16px;font-weight:700;vertical-align:2px;line-height:1}
+#s3-dots{position:absolute;left:412px;top:200px;display:flex;gap:8px}
+#s3-dots i{width:11px;height:11px;border-radius:50%;background:#6b685f;display:block}
+#s3-srct{position:absolute;left:412px;top:458px;font-size:15px;font-weight:700;letter-spacing:.08em;color:#6b685f;display:flex;gap:8px;align-items:center}
+.s3-src{position:absolute;top:490px;width:560px;height:96px;border:2px solid #e2ded3;border-radius:14px;background:#fff;display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.s3-src .n{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#e5eefa;color:#1f5fae;font-weight:700;font-size:16px}
+.s3-src b{display:block;font-size:19px;color:#1c1b18;white-space:nowrap}
+.s3-src span{display:block;font-size:16px;color:#54524b;white-space:nowrap}
+#s3-comp{position:absolute;left:348px;top:700px;width:1236px;height:74px;border:2px solid #cfc9ba;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(28,27,24,.06)}
+#s3-ph{position:absolute;left:22px;top:22px;font-size:19px;color:#6b685f;white-space:nowrap}
+#s3-typed{position:absolute;left:22px;top:21px;font-size:21px;color:#1c1b18;white-space:pre}
+#s3-typed .c{opacity:0}
+#s3-mic{position:absolute;right:86px;top:21px;color:#6b685f}
+#s3-send{position:absolute;right:12px;top:10px;width:52px;height:50px;border-radius:12px;background:#1f3a6b;color:#fff;display:flex;align-items:center;justify-content:center}
+#s3-doc{position:absolute;left:1000px;top:72px;width:632px;height:734px;background:#fff;border-left:2px solid #e2ded3;box-shadow:-24px 0 50px rgba(28,27,24,.12);padding:30px 34px}
+#s3-doc .k{font-size:15px;font-weight:700;letter-spacing:.1em;color:#9a5b00}
+#s3-doc h3{margin:8px 0 2px;font-family:'EB Garamond',serif;font-weight:600;font-size:36px;color:#1c1b18;white-space:nowrap}
+#s3-doc .a{font-size:16px;color:#6b685f}
+#s3-doc .tx{margin-top:22px;font-family:'EB Garamond',serif;font-size:23px;line-height:1.5;color:#54524b}
+#s3-doc .tx p{margin:0 0 14px}
+#s3-mark{background-image:linear-gradient(#fbefdf,#fbefdf);background-repeat:no-repeat;background-size:0% 100%;color:#1c1b18;box-shadow:inset 0 -3px 0 rgba(200,120,26,0)}
+#s3-doc .src{position:absolute;left:34px;bottom:26px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#157a3a;background:#e4f4e9;height:36px;padding:0 14px;border-radius:999px}
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-kick" class="kick">02 · ASK NYAY SAHAYAK</div>
+    <div id="s3-h1" class="h1"><span class="w">Plain</span> <span class="w">questions.</span> <span class="w">Cited</span> <span class="w">answers.</span></div>
+    <div id="s3-app" data-layout-allow-overflow>
+      <div id="s3-side">
+        <div class="s3-brand"><img src="assets/img/logo.png" alt="" /><span><b>Nyay Sahayak</b><small>न्याय सहायक</small></span></div>
+        <div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</div><div class="s3-nav on"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ask Nyay Sahayak</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>Analyse my issue</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Law library</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>IPC → BNS converter</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M8 18h1.5l2-3 1.5 2H16"/></svg>Drafting</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Case readiness</div>
+        <div class="s3-head">MORE TOOLS</div>
+        <div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Research engine</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg>Hearing prep</div><div class="s3-nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>Judge assistant</div>
+        <div class="s3-help" style="margin-top:22px">Free legal aid <b>15100</b></div>
+        <div class="s3-help">Emergency <b>112</b></div>
+      </div>
+      <div id="s3-top">
+        <div class="s3-sel">Role <div class="s3-box">Citizen <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 9 6 6 6-6"/></svg></div></div>
+        <div id="s3-lang" class="s3-sel">Language <div class="s3-box">Auto (match my question) <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 9 6 6 6-6"/></svg></div></div>
+        <div style="color:#54524b"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+      </div>
+      <div id="s3-user" data-layout-allow-overlap>Police refused to register my FIR. What can I do?</div>
+      <div id="s3-av"></div>
+      <div id="s3-dots"><i></i><i></i><i></i></div>
+      <div id="s3-ans">
+        <p id="s3-p1" data-layout-allow-overlap>Under <b>BNSS s.173</b>, information about a cognizable offence can be given to the officer in charge of a police station, irrespective of the area where the offence was committed <span class="cite c1">1</span>.</p>
+        <p id="s3-p2" data-layout-allow-overlap>If the officer refuses to record it, you can send the substance of the information, in writing and by post, to the <b>Superintendent of Police</b> concerned <span class="cite c1">1</span>.</p>
+        <p id="s3-p3" data-layout-allow-overlap>You can also apply to a Magistrate, supported by an affidavit <span class="cite c2">2</span>.</p>
+      </div>
+      <div id="s3-srct"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>SOURCES</div>
+      <div id="s3-src1" class="s3-src" style="left:412px"><div class="n">1</div><div><b>BNSS s.173 · Information in cognizable cases</b><span>Bharatiya Nagarik Suraksha Sanhita, 2023</span></div></div>
+      <div id="s3-src2" class="s3-src" style="left:990px"><div class="n">2</div><div><b>BNSS s.175 · Power to investigate</b><span>Bharatiya Nagarik Suraksha Sanhita, 2023</span></div></div>
+      <div id="s3-comp">
+        <div id="s3-ph">Type your legal question… (Enter to send, Shift+Enter for a new line)</div>
+        <div id="s3-typed"><span class="c">P</span><span class="c">o</span><span class="c">l</span><span class="c">i</span><span class="c">c</span><span class="c">e</span><span class="c"> </span><span class="c">r</span><span class="c">e</span><span class="c">f</span><span class="c">u</span><span class="c">s</span><span class="c">e</span><span class="c">d</span><span class="c"> </span><span class="c">t</span><span class="c">o</span><span class="c"> </span><span class="c">r</span><span class="c">e</span><span class="c">g</span><span class="c">i</span><span class="c">s</span><span class="c">t</span><span class="c">e</span><span class="c">r</span><span class="c"> </span><span class="c">m</span><span class="c">y</span><span class="c"> </span><span class="c">F</span><span class="c">I</span><span class="c">R</span><span class="c">.</span><span class="c"> </span><span class="c">W</span><span class="c">h</span><span class="c">a</span><span class="c">t</span><span class="c"> </span><span class="c">c</span><span class="c">a</span><span class="c">n</span><span class="c"> </span><span class="c">I</span><span class="c"> </span><span class="c">d</span><span class="c">o</span><span class="c">?</span></div>
+        <div id="s3-mic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div>
+        <div id="s3-send"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div>
+      </div>
+      <div id="s3-doc" data-layout-allow-overflow data-layout-allow-occlusion>
+        <div class="k">OFFICIAL TEXT · BNSS · SECTION 173</div>
+        <h3>Information in cognizable cases</h3>
+        <div class="a">Bharatiya Nagarik Suraksha Sanhita, 2023</div>
+        <div class="tx">
+          <p>(1) Every information relating to the commission of a cognizable offence, irrespective of the area where the offence is committed, may be given … to an officer in charge of a police station…</p>
+          <p><span id="s3-mark">(4) Any person aggrieved by a refusal … to record the information … may send the substance of such information, in writing and by post, to the Superintendent of Police concerned…</span></p>
+        </div>
+        <div class="src"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg>Official text · India Code</div>
+      </div>
+      <div id="s3-dd">
+        <div id="s3-hl"></div>
+        <div class="s3-opt" style="position:relative">Auto (match my question)</div><div class="s3-opt" style="position:relative">English</div><div class="s3-opt" style="position:relative">Hindi</div><div class="s3-opt" style="position:relative">Marathi</div><div class="s3-opt" style="position:relative">Bengali</div><div class="s3-opt" style="position:relative">Tamil</div><div class="s3-opt" style="position:relative">Telugu</div><div class="s3-opt" style="position:relative">Kannada</div>
+      </div>
+    </div>
+    <svg id="s3-cur" class="cursor" viewBox="0 0 24 24"><path d="M5 3l12.5 7-5.4 1.7 3.3 6.2-2.7 1.5-3.3-6.2L5 17.5z" fill="#1c1b18" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s3-h1 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.07, ease: "power2.out" }, 0.37);
+    tl.fromTo("#s3-app", { opacity: 0, y: 40, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, 0.3);
+    tl.set(["#s3-user", "#s3-av", "#s3-dots", "#s3-ans p", "#s3-srct", "#s3-src1", "#s3-src2", "#s3-doc", "#s3-dd"], { opacity: 0 }, 0);
+    // "in English, Hindi or any Indian language": the language menu opens and walks the options
+    tl.fromTo("#s3-dd", { opacity: 0, scaleY: 0.92 }, { opacity: 1, scaleY: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 2.15);
+    tl.fromTo("#s3-hl", { y: 0 }, { y: 40, duration: 0.3, ease: "power3.inOut" }, 2.25);
+    tl.to("#s3-hl", { y: 80, duration: 0.3, ease: "power3.inOut" }, 3.05);
+    tl.to("#s3-hl", { y: 0, duration: 0.45, ease: "power3.inOut" }, 4.1);
+    tl.to("#s3-dd", { opacity: 0, scaleY: 0.95, duration: 0.22, ease: "power2.in" }, 4.85);
+    // the question types into the composer
+    tl.to("#s3-ph", { opacity: 0, duration: 0.12 }, 5.25);
+    tl.set("#s3-typed .c:nth-child(1)", { opacity: 1 }, 5.350);
+    tl.set("#s3-typed .c:nth-child(2)", { opacity: 1 }, 5.389);
+    tl.set("#s3-typed .c:nth-child(3)", { opacity: 1 }, 5.428);
+    tl.set("#s3-typed .c:nth-child(4)", { opacity: 1 }, 5.466);
+    tl.set("#s3-typed .c:nth-child(5)", { opacity: 1 }, 5.505);
+    tl.set("#s3-typed .c:nth-child(6)", { opacity: 1 }, 5.544);
+    tl.set("#s3-typed .c:nth-child(7)", { opacity: 1 }, 5.583);
+    tl.set("#s3-typed .c:nth-child(8)", { opacity: 1 }, 5.621);
+    tl.set("#s3-typed .c:nth-child(9)", { opacity: 1 }, 5.660);
+    tl.set("#s3-typed .c:nth-child(10)", { opacity: 1 }, 5.699);
+    tl.set("#s3-typed .c:nth-child(11)", { opacity: 1 }, 5.738);
+    tl.set("#s3-typed .c:nth-child(12)", { opacity: 1 }, 5.777);
+    tl.set("#s3-typed .c:nth-child(13)", { opacity: 1 }, 5.815);
+    tl.set("#s3-typed .c:nth-child(14)", { opacity: 1 }, 5.854);
+    tl.set("#s3-typed .c:nth-child(15)", { opacity: 1 }, 5.893);
+    tl.set("#s3-typed .c:nth-child(16)", { opacity: 1 }, 5.932);
+    tl.set("#s3-typed .c:nth-child(17)", { opacity: 1 }, 5.970);
+    tl.set("#s3-typed .c:nth-child(18)", { opacity: 1 }, 6.009);
+    tl.set("#s3-typed .c:nth-child(19)", { opacity: 1 }, 6.048);
+    tl.set("#s3-typed .c:nth-child(20)", { opacity: 1 }, 6.087);
+    tl.set("#s3-typed .c:nth-child(21)", { opacity: 1 }, 6.126);
+    tl.set("#s3-typed .c:nth-child(22)", { opacity: 1 }, 6.164);
+    tl.set("#s3-typed .c:nth-child(23)", { opacity: 1 }, 6.203);
+    tl.set("#s3-typed .c:nth-child(24)", { opacity: 1 }, 6.242);
+    tl.set("#s3-typed .c:nth-child(25)", { opacity: 1 }, 6.281);
+    tl.set("#s3-typed .c:nth-child(26)", { opacity: 1 }, 6.319);
+    tl.set("#s3-typed .c:nth-child(27)", { opacity: 1 }, 6.358);
+    tl.set("#s3-typed .c:nth-child(28)", { opacity: 1 }, 6.397);
+    tl.set("#s3-typed .c:nth-child(29)", { opacity: 1 }, 6.436);
+    tl.set("#s3-typed .c:nth-child(30)", { opacity: 1 }, 6.474);
+    tl.set("#s3-typed .c:nth-child(31)", { opacity: 1 }, 6.513);
+    tl.set("#s3-typed .c:nth-child(32)", { opacity: 1 }, 6.552);
+    tl.set("#s3-typed .c:nth-child(33)", { opacity: 1 }, 6.591);
+    tl.set("#s3-typed .c:nth-child(34)", { opacity: 1 }, 6.630);
+    tl.set("#s3-typed .c:nth-child(35)", { opacity: 1 }, 6.668);
+    tl.set("#s3-typed .c:nth-child(36)", { opacity: 1 }, 6.707);
+    tl.set("#s3-typed .c:nth-child(37)", { opacity: 1 }, 6.746);
+    tl.set("#s3-typed .c:nth-child(38)", { opacity: 1 }, 6.785);
+    tl.set("#s3-typed .c:nth-child(39)", { opacity: 1 }, 6.823);
+    tl.set("#s3-typed .c:nth-child(40)", { opacity: 1 }, 6.862);
+    tl.set("#s3-typed .c:nth-child(41)", { opacity: 1 }, 6.901);
+    tl.set("#s3-typed .c:nth-child(42)", { opacity: 1 }, 6.940);
+    tl.set("#s3-typed .c:nth-child(43)", { opacity: 1 }, 6.979);
+    tl.set("#s3-typed .c:nth-child(44)", { opacity: 1 }, 7.017);
+    tl.set("#s3-typed .c:nth-child(45)", { opacity: 1 }, 7.056);
+    tl.set("#s3-typed .c:nth-child(46)", { opacity: 1 }, 7.095);
+    tl.set("#s3-typed .c:nth-child(47)", { opacity: 1 }, 7.134);
+    tl.set("#s3-typed .c:nth-child(48)", { opacity: 1 }, 7.172);
+    tl.set("#s3-typed .c:nth-child(49)", { opacity: 1 }, 7.211);
+    tl.fromTo("#s3-cur", { x: 1300, y: 640, opacity: 0 }, { x: 1300, y: 640, opacity: 1, duration: 0.1 }, 6.88);
+    tl.to("#s3-cur", { x: 1682, y: 944, duration: 0.55, ease: "power2.inOut" }, 7.0);
+    tl.to("#s3-send", { scale: 0.9, duration: 0.08, ease: "power2.in" }, 7.6);
+    tl.to("#s3-send", { scale: 1, duration: 0.3, ease: "power3.out" }, 7.68);
+    tl.to("#s3-typed", { opacity: 0, duration: 0.15 }, 7.75);
+    tl.fromTo("#s3-user", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 7.8);
+    tl.to("#s3-cur", { opacity: 0, duration: 0.25 }, 7.9);
+    tl.fromTo("#s3-av", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 8.15);
+    tl.fromTo("#s3-dots", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 8.2);
+    tl.fromTo("#s3-dots i", { y: 0 }, { y: -6, duration: 0.18, stagger: 0.09, ease: "power1.inOut", yoyo: true, repeat: 1 }, 8.2);
+    tl.to("#s3-dots", { opacity: 0, duration: 0.1 }, 8.62);
+    // "The answer cites the exact section": the answer streams in line by line
+    tl.fromTo("#s3-p1", { opacity: 1, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 1.0, ease: "steps(4)", immediateRender: false }, 8.65);
+    tl.fromTo("#s3-p2", { opacity: 1, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.9, ease: "steps(4)", immediateRender: false }, 9.65);
+    tl.fromTo("#s3-p3", { opacity: 1, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "steps(2)", immediateRender: false }, 10.55);
+    tl.fromTo("#s3-srct", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 10.95);
+    tl.fromTo("#s3-src1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 11.05);
+    tl.fromTo("#s3-src2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 11.2);
+    // "every claim links back to the official text": click source 1 -> its citations light up -> the section opens
+    tl.fromTo("#s3-cur", { x: 1100, y: 920 }, { x: 886, y: 750, opacity: 1, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 11.75);
+    tl.to("#s3-src1", { scale: 0.97, duration: 0.08, ease: "power2.in" }, 12.4);
+    tl.to("#s3-src1", { scale: 1, borderColor: "#1f3a6b", backgroundColor: "#e5eefa", duration: 0.3, ease: "power3.out" }, 12.48);
+    tl.to("#s3-ans .c1", { backgroundColor: "#1f3a6b", color: "#ffffff", duration: 0.25, stagger: 0.08, ease: "power2.out" }, 12.5);
+    tl.to("#s3-cur", { opacity: 0, duration: 0.25 }, 12.75);
+    tl.fromTo("#s3-doc", { opacity: 1, x: 660 }, { opacity: 1, x: 0, duration: 0.75, ease: "expo.out", immediateRender: false }, 12.7);
+    tl.to("#s3-mark", { backgroundSize: "100% 100%", boxShadow: "inset 0 -3px 0 rgba(200,120,26,1)", duration: 0.9, ease: "power2.inOut" }, 13.45);
+
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

@@ -1,0 +1,110 @@
+<template>
+  <style>
+
+
+#root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#1c1b18;}
+#root *{box-sizing:border-box;}
+.ic{display:block;flex:none}
+.kick{position:absolute;left:144px;top:86px;font-weight:700;font-size:19px;letter-spacing:.16em;color:#9a5b00;white-space:nowrap}
+.h1{position:absolute;left:144px;top:116px;font-family:'EB Garamond',serif;font-weight:600;font-size:62px;line-height:1.1;letter-spacing:-.01em;color:#1c1b18;white-space:nowrap}
+.w,.l{display:inline-block}
+.card{position:absolute;background:#ffffff;border:2px solid #e2ded3;border-radius:20px;box-shadow:0 14px 40px rgba(28,27,24,.08)}
+.cursor{position:absolute;left:0;top:0;width:38px;height:38px;z-index:50}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.tag{position:absolute;display:flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fbefdf;border:2px solid #c8781a;color:#9a5b00;font-weight:700;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+
+
+.s6-p{top:244px;width:512px;height:752px;padding:28px 30px}
+.s6-hd{display:flex;align-items:center;gap:14px}
+.s6-ib{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.s6-hd b{display:block;font-size:26px;white-space:nowrap}
+.s6-hd span{display:block;font-size:17px;color:#54524b;white-space:nowrap}
+.s6-say{position:absolute;left:30px;width:452px}
+.s6-who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.s6-who i{width:12px;height:12px;border-radius:50%;display:block}
+.s6-bub{margin-top:8px;padding:14px 18px;border-radius:14px;font-size:19px;line-height:1.42;color:#1c1b18}
+.s6-foot{position:absolute;left:30px;bottom:28px;display:flex;flex-direction:column;gap:10px}
+.s6-tabs{position:absolute;left:30px;top:124px;width:452px}
+.s6-tab{display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;border-radius:10px;font-size:19px;color:#54524b;margin-bottom:4px;white-space:nowrap;border:2px solid transparent}
+.s6-tab.on{background:#e5eefa;color:#1f3a6b;font-weight:700;border-color:#c9d9f1}
+.s6-tab em{font-style:normal;margin-left:auto;font-size:14px;font-weight:700;color:#6b685f}
+#s6-adv{position:absolute;left:30px;top:452px;width:452px;border-radius:14px;background:#fffaf2;border:2px dashed #e9c27f;padding:16px 18px}
+#s6-adv .k{font-size:14px;font-weight:700;letter-spacing:.1em;color:#9a5b00}
+#s6-adv .x{margin-top:6px;font-size:18px;color:#54524b;line-height:1.4}
+#s6-dec{position:absolute;left:30px;top:616px;font-family:'EB Garamond',serif;font-weight:600;font-size:40px;color:#1f3a6b;white-space:nowrap}
+#s6-ring{position:absolute;left:30px;top:126px;width:200px;height:200px}
+#s6-ring circle{fill:none;stroke-width:16}
+#s6-score{position:absolute;left:30px;top:170px;width:200px;text-align:center;font-family:'EB Garamond',serif;font-weight:600;font-size:66px;line-height:1;color:#1c1b18}
+#s6-sl{position:absolute;left:30px;top:244px;width:200px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.08em;color:#6b685f}
+#s6-ct{position:absolute;left:254px;top:150px;width:228px;font-size:18px;color:#54524b;line-height:1.4}
+#s6-ct b{display:block;font-size:15px;letter-spacing:.08em;color:#6b685f;margin-bottom:4px}
+#s6-miss{position:absolute;left:30px;top:356px;width:452px;border-radius:14px;background:#fbe7e6;border:2px solid #efc0bf;padding:18px 20px}
+#s6-miss .k{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#b4302f;white-space:nowrap}
+.s6-mi{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:19px;color:#1c1b18;white-space:nowrap}
+.s6-mi .ic{color:#b4302f}
+#s6-risk{position:absolute;left:30px;top:586px;width:452px;height:84px;border-radius:14px;border:2px solid #e2ded3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:21px;font-weight:700;white-space:nowrap}
+#s6-high{height:42px;padding:0 18px;border-radius:999px;background:#b4302f;color:#fff;display:flex;align-items:center;font-size:19px;letter-spacing:.04em}
+
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div id="s6-kick" class="kick">05 · FOR ADVOCATES, JUDGES AND COURTS</div>
+    <div id="s6-h1" class="h1"><span class="w">From</span> <span class="w">rehearsal</span> <span class="w">to</span> <span class="w">the</span> <span class="w">bench.</span></div>
+    <div id="s6-tag" class="tag" style="right:144px;top:140px">ILLUSTRATIVE CASE</div>
+    <div id="s6-pa" class="card s6-p" style="left:144px">
+      <div class="s6-hd"><div class="s6-ib" style="background:#e5eefa;color:#1f3a6b"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg></div><div><b>Courtroom simulation</b><span>Rehearse a hearing before it happens</span></div></div>
+      <div id="s6-a0" class="s6-say" style="top:124px"><div class="s6-who" style="color:#1f3a6b"><i style="background:#1f3a6b"></i>ADVOCATE A</div><div class="s6-bub" style="background:#e5eefa">Under NI Act s.139, the cheque is presumed to be for a debt or liability.</div></div>
+      <div id="s6-a1" class="s6-say" style="top:274px"><div class="s6-who" style="color:#9a5b00"><i style="background:#9a5b00"></i>ADVOCATE B</div><div class="s6-bub" style="background:#fbefdf">That presumption is rebuttable. The loan itself is disputed.</div></div>
+      <div id="s6-a2" class="s6-say" style="top:424px"><div class="s6-who" style="color:#1c1b18"><i style="background:#1c1b18"></i>JUDGE</div><div class="s6-bub" style="background:#f1efe9">Counsel, what shows the loan was actually advanced?</div></div>
+      <div id="s6-af" class="s6-foot">
+        <div class="pill" style="background:#f1efe9;color:#54524b"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private brief for each side</div>
+        <div class="pill" style="background:#e4f4e9;color:#157a3a"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg>Independent evaluation</div>
+      </div>
+    </div>
+    <div id="s6-pb" class="card s6-p" style="left:704px">
+      <div class="s6-hd"><div class="s6-ib" style="background:#e5eefa;color:#1f3a6b"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg></div><div><b>Judge assistant</b><span>A neutral bench brief from the case file</span></div></div>
+      <div class="s6-tabs"><div class="s6-tab on">Summary & issues<em>01</em></div><div class="s6-tab">Timeline<em>02</em></div><div class="s6-tab">Evidence map<em>03</em></div><div class="s6-tab">Contradictions<em>04</em></div><div class="s6-tab">Law & precedents<em>05</em></div><div class="s6-tab">Recommendation<em>06</em></div></div>
+      <div id="s6-adv"><div class="k">SUGGESTED OUTCOME (ADVISORY)</div><div class="x">Reasoning path and confidence, for the bench to weigh.</div></div>
+      <div id="s6-dec">The judge decides.</div>
+    </div>
+    <div id="s6-pc" class="card s6-p" style="left:1264px">
+      <div class="s6-hd"><div class="s6-ib" style="background:#e5eefa;color:#1f3a6b"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><div><b>Case readiness</b><span>Checked before the hearing</span></div></div>
+      <svg id="s6-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" stroke="#efede6"/><circle id="s6-arc" cx="100" cy="100" r="84" stroke="#e0a21a" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8" transform="rotate(-90 100 100)"/></svg>
+      <div id="s6-score">0</div>
+      <div id="s6-sl">READINESS</div>
+      <div id="s6-ct"><b>CASE TYPE</b>Cheque bounce complaint (NI Act s.138)</div>
+      <div id="s6-miss"><div class="k"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Missing critical documents</div>
+        <div id="s6-m0" class="s6-mi"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Statutory demand notice</div>
+        <div id="s6-m1" class="s6-mi"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Proof of service of the notice</div></div>
+      <div id="s6-risk">Adjournment risk <div id="s6-high">HIGH</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s6-h1 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.07, ease: "power2.out" }, 0.37);
+    tl.fromTo("#s6-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+    // "advocates rehearse a hearing with AI advocates and an AI judge"
+    tl.fromTo("#s6-pa", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.1);
+    tl.fromTo("#s6-a0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.75);
+    tl.fromTo("#s6-a1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.0);
+    tl.fromTo("#s6-a2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 4.4);
+    tl.fromTo("#s6-af .pill", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.15, ease: "expo.out" }, 5.1);
+    // "Judges get a neutral bench brief"
+    tl.fromTo("#s6-pb", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 6.0);
+    tl.fromTo("#s6-pb .s6-tab", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.07, ease: "expo.out" }, 6.3);
+    tl.fromTo("#s6-adv", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 6.9);
+    tl.fromTo("#s6-dec", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 7.35);
+    // "the readiness check flags missing documents before they turn into an adjournment"
+    tl.fromTo("#s6-pc", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 8.4);
+    tl.fromTo("#s6-arc", { strokeDashoffset: 527.8 }, { strokeDashoffset: 168.9, duration: 1.3, ease: "power2.out" }, 8.75);
+    (function () { const o = { v: 0 }; const el = document.querySelector("#s6-score");
+      tl.to(o, { v: 68, duration: 1.3, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, 8.75); })();
+    tl.fromTo("#s6-miss", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 9.55);
+    tl.fromTo("#s6-m0", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 9.95);
+    tl.fromTo("#s6-m1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 10.35);
+    tl.fromTo("#s6-risk", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 11.0);
+    tl.fromTo("#s6-high", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 11.6);
+
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

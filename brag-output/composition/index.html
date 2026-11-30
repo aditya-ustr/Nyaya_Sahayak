@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Background","default":"#f6f5f1"},
+  {"id":"color-ink","type":"color","label":"Text","default":"#1c1b18"},
+  {"id":"color-brand","type":"color","label":"Brand","default":"#1f3a6b"},
+  {"id":"color-accent","type":"color","label":"Accent","default":"#c8781a"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Nyay Sahayak</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#f6f5f1; }
+      #root { width:1920px; height:1080px; position:relative; background:var(--color-ground, #f6f5f1); font-family:'Inter',sans-serif; overflow:hidden; }
+      #bg { position:absolute; inset:0; background:var(--color-ground, #f6f5f1); }
+      #bgglow { position:absolute; left:1180px; top:-380px; width:1200px; height:1200px; border-radius:50%;
+        background: radial-gradient(circle, rgba(200,120,26,.13), rgba(200,120,26,0) 62%); }
+      #bgglow2 { position:absolute; left:-520px; top:560px; width:1100px; height:1100px; border-radius:50%;
+        background: radial-gradient(circle, rgba(31,58,107,.09), rgba(31,58,107,0) 62%); }
+      #bgrule { position:absolute; left:0; top:0; width:1920px; height:8px; background:linear-gradient(90deg, #1f3a6b 0 70%, #c8781a 70% 100%); }
+      .seg { position:absolute; top:1046px; height:5px; border-radius:3px; background:#e2ded3; overflow:hidden; }
+      .fill { width:100%; height:100%; background:#1f3a6b; transform-origin:left center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="89.25" data-width="1920" data-height="1080">
+    <div id="bg" data-layout-ignore></div>
+    <div id="bgglow" data-layout-ignore></div>
+    <div id="bgglow2" data-layout-ignore></div>
+    <div id="bgrule" data-layout-ignore></div>
+    <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.0" data-duration="13.64" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="13.64" data-duration="10.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="23.84" data-duration="17.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="41.04" data-duration="15.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="56.84" data-duration="9.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="66.64" data-duration="14.11" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="80.75" data-duration="8.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></div>
+    <div class="seg" style="left:144.0px;width:222.9px"><div id="fill1" class="fill"></div></div>
+    <div class="seg" style="left:378.9px;width:222.9px"><div id="fill2" class="fill"></div></div>
+    <div class="seg" style="left:613.7px;width:222.9px"><div id="fill3" class="fill"></div></div>
+    <div class="seg" style="left:848.6px;width:222.9px"><div id="fill4" class="fill"></div></div>
+    <div class="seg" style="left:1083.4px;width:222.9px"><div id="fill5" class="fill"></div></div>
+    <div class="seg" style="left:1318.3px;width:222.9px"><div id="fill6" class="fill"></div></div>
+    <div class="seg" style="left:1553.1px;width:222.9px"><div id="fill7" class="fill"></div></div>
+    <audio id="bg-music" data-start="0" data-duration="89.25" data-track-index="10" data-volume="1" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.5, "v": 0.3}, {"t": 1.6, "v": 0.15}, {"t": 84.9, "v": 0.15}, {"t": 85.8, "v": 0.3}, {"t": 87.6, "v": 0.3}, {"t": 89.25, "v": 0}]}]}' src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+    <audio id="vo-1" data-start="0.60" data-duration="12.48" data-track-index="3" data-volume="1" src="assets/voice/scene1.wav"></audio>
+    <audio id="vo-2" data-start="14.14" data-duration="8.768" data-track-index="3" data-volume="1" src="assets/voice/scene2.wav"></audio>
+    <audio id="vo-3" data-start="24.44" data-duration="13.909" data-track-index="3" data-volume="1" src="assets/voice/scene3.wav"></audio>
+    <audio id="vo-4" data-start="41.54" data-duration="14.336" data-track-index="3" data-volume="1" src="assets/voice/scene4.wav"></audio>
+    <audio id="vo-5" data-start="57.34" data-duration="8.0" data-track-index="3" data-volume="1" src="assets/voice/scene5.wav"></audio>
+    <audio id="vo-6" data-start="67.14" data-duration="12.544" data-track-index="3" data-volume="1" src="assets/voice/scene6.wav"></audio>
+    <audio id="vo-7" data-start="81.45" data-duration="3.392" data-track-index="3" data-volume="1" src="assets/voice/scene7.wav"></audio>
+    <audio id="fx-s1-cards" data-start="4.55" data-duration="0.6" data-track-index="11" data-volume="0.35" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="fx-s1-f0" data-start="6.85" data-duration="0.4" data-track-index="11" data-volume="0.4" src="assets/sfx/casino/card-place-1.ogg"></audio>
+    <audio id="fx-s1-f1" data-start="9.55" data-duration="0.4" data-track-index="11" data-volume="0.4" src="assets/sfx/casino/card-place-2.ogg"></audio>
+    <audio id="fx-s1-f2" data-start="11.65" data-duration="0.4" data-track-index="11" data-volume="0.4" src="assets/sfx/casino/card-place-1.ogg"></audio>
+    <audio id="fx-s2-logo" data-start="13.64" data-duration="0.1" data-track-index="11" data-volume="0.5" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="fx-s3-dd" data-start="25.99" data-duration="0.05" data-track-index="11" data-volume="0.3" src="assets/sfx/ui/rollover2.ogg"></audio>
+    <audio id="fx-s3-key0" data-start="29.24" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-003.wav"></audio>
+    <audio id="fx-s3-key1" data-start="29.48" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-012.wav"></audio>
+    <audio id="fx-s3-key2" data-start="29.72" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-021.wav"></audio>
+    <audio id="fx-s3-key3" data-start="29.96" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-007.wav"></audio>
+    <audio id="fx-s3-key4" data-start="30.20" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-018.wav"></audio>
+    <audio id="fx-s3-key5" data-start="30.44" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-026.wav"></audio>
+    <audio id="fx-s3-key6" data-start="30.68" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-003.wav"></audio>
+    <audio id="fx-s3-key7" data-start="30.92" data-duration="0.2" data-track-index="11" data-volume="0.22" src="assets/sfx/keyboard/keypress-012.wav"></audio>
+    <audio id="fx-s3-send" data-start="31.44" data-duration="0.01" data-track-index="11" data-volume="0.55" src="assets/sfx/interface/click_003.ogg"></audio>
+    <audio id="fx-s3-src" data-start="34.89" data-duration="0.19" data-track-index="11" data-volume="0.32" src="assets/sfx/interface/drop_002.ogg"></audio>
+    <audio id="fx-s3-click" data-start="36.24" data-duration="0.05" data-track-index="11" data-volume="0.45" src="assets/sfx/ui/click2.ogg"></audio>
+    <audio id="fx-s3-doc" data-start="36.54" data-duration="0.59" data-track-index="11" data-volume="0.28" src="assets/sfx/casino/card-slide-3.ogg"></audio>
+    <audio id="fx-s4-t0" data-start="44.29" data-duration="0.1" data-track-index="11" data-volume="0.3" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="fx-s4-t1" data-start="47.17" data-duration="0.19" data-track-index="11" data-volume="0.3" src="assets/sfx/interface/drop_002.ogg"></audio>
+    <audio id="fx-s4-t2" data-start="49.17" data-duration="0.1" data-track-index="11" data-volume="0.3" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="fx-s4-drop" data-start="54.24" data-duration="0.05" data-track-index="11" data-volume="0.45" src="assets/sfx/ui/click2.ogg"></audio>
+    <audio id="fx-s5-paste" data-start="59.64" data-duration="0.19" data-track-index="11" data-volume="0.32" src="assets/sfx/interface/drop_002.ogg"></audio>
+    <audio id="fx-s5-btn" data-start="60.74" data-duration="0.01" data-track-index="11" data-volume="0.55" src="assets/sfx/interface/click_003.ogg"></audio>
+    <audio id="fx-s5-r0" data-start="61.29" data-duration="0.4" data-track-index="11" data-volume="0.3" src="assets/sfx/casino/card-place-1.ogg"></audio>
+    <audio id="fx-s5-r1" data-start="61.99" data-duration="0.4" data-track-index="11" data-volume="0.3" src="assets/sfx/casino/card-place-2.ogg"></audio>
+    <audio id="fx-s5-r2" data-start="62.69" data-duration="0.4" data-track-index="11" data-volume="0.3" src="assets/sfx/casino/card-place-1.ogg"></audio>
+    <audio id="fx-s6-pa" data-start="67.74" data-duration="0.6" data-track-index="11" data-volume="0.3" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="fx-s6-pb" data-start="72.64" data-duration="0.59" data-track-index="11" data-volume="0.3" src="assets/sfx/casino/card-slide-3.ogg"></audio>
+    <audio id="fx-s6-pc" data-start="75.04" data-duration="0.6" data-track-index="11" data-volume="0.3" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="fx-s6-risk" data-start="78.24" data-duration="1.48" data-track-index="11" data-volume="0.3" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+    <audio id="fx-s7-title" data-start="81.35" data-duration="0.12" data-track-index="11" data-volume="0.45" src="assets/sfx/interface/bong_001.ogg"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      gsap.set("#s1", { autoAlpha: 1, xPercent: 0 });
+      gsap.set(["#s2", "#s3", "#s4", "#s5", "#s6", "#s7"], { autoAlpha: 0, xPercent: 0 });
+      // SEAM s1->s2: cut-the-curve LEFT (cut @13.64)
+      tl.to("#s1", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 13.30);
+      tl.set("#s1", { autoAlpha: 0 }, 13.64);
+      tl.fromTo("#s2", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 13.64);
+      // SEAM s2->s3: cut-the-curve LEFT (cut @23.84)
+      tl.to("#s2", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 23.50);
+      tl.set("#s2", { autoAlpha: 0 }, 23.84);
+      tl.fromTo("#s3", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 23.84);
+      // SEAM s3->s4: cut-the-curve LEFT (cut @41.04)
+      tl.to("#s3", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 40.70);
+      tl.set("#s3", { autoAlpha: 0 }, 41.04);
+      tl.fromTo("#s4", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 41.04);
+      // SEAM s4->s5: cut-the-curve LEFT (cut @56.84)
+      tl.to("#s4", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 56.50);
+      tl.set("#s4", { autoAlpha: 0 }, 56.84);
+      tl.fromTo("#s5", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 56.84);
+      // SEAM s5->s6: cut-the-curve LEFT (cut @66.64)
+      tl.to("#s5", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 66.30);
+      tl.set("#s5", { autoAlpha: 0 }, 66.64);
+      tl.fromTo("#s6", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 66.64);
+      // SEAM s6->s7: cut-the-curve LEFT (cut @80.75)
+      tl.to("#s6", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 80.41);
+      tl.set("#s6", { autoAlpha: 0 }, 80.75);
+      tl.fromTo("#s7", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 80.75);
+
+      tl.fromTo("#fill1", { scaleX: 0 }, { scaleX: 1, duration: 13.64, ease: "none" }, 0.0);
+      tl.fromTo("#fill2", { scaleX: 0 }, { scaleX: 1, duration: 10.2, ease: "none" }, 13.64);
+      tl.fromTo("#fill3", { scaleX: 0 }, { scaleX: 1, duration: 17.2, ease: "none" }, 23.84);
+      tl.fromTo("#fill4", { scaleX: 0 }, { scaleX: 1, duration: 15.8, ease: "none" }, 41.04);
+      tl.fromTo("#fill5", { scaleX: 0 }, { scaleX: 1, duration: 9.8, ease: "none" }, 56.84);
+      tl.fromTo("#fill6", { scaleX: 0 }, { scaleX: 1, duration: 14.11, ease: "none" }, 66.64);
+      tl.fromTo("#fill7", { scaleX: 0 }, { scaleX: 1, duration: 8.5, ease: "none" }, 80.75);
+      // slow drift of the background light (constant, seek-safe)
+      tl.fromTo("#bgglow", { x: 0, y: 0 }, { x: -160, y: 90, duration: 89.25, ease: "none" }, 0);
+      tl.fromTo("#bgglow2", { x: 0, y: 0 }, { x: 140, y: -60, duration: 89.25, ease: "none" }, 0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+Under the hood, retrieval comes first: more than five thousand sections and articles, twelve hundred old-to-new mappings, and seventy-one landmark judgments. If the model cites a source it was never given, that citation is dropped.

@@ -1,0 +1,138 @@
+<template>
+  <style>
+@font-face{font-family:'Noto Serif Devanagari';font-weight:600;font-style:normal;src:url('assets/fonts/noto-serif-devanagari-600.woff2') format('woff2');}
+
+#root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#1c1b18;}
+#root *{box-sizing:border-box;}
+.ic{display:block;flex:none}
+.kick{position:absolute;left:144px;top:86px;font-weight:700;font-size:19px;letter-spacing:.16em;color:#9a5b00;white-space:nowrap}
+.h1{position:absolute;left:144px;top:116px;font-family:'EB Garamond',serif;font-weight:600;font-size:62px;line-height:1.1;letter-spacing:-.01em;color:#1c1b18;white-space:nowrap}
+.w,.l{display:inline-block}
+.card{position:absolute;background:#ffffff;border:2px solid #e2ded3;border-radius:20px;box-shadow:0 14px 40px rgba(28,27,24,.08)}
+.cursor{position:absolute;left:0;top:0;width:38px;height:38px;z-index:50}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.tag{position:absolute;display:flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fbefdf;border:2px solid #c8781a;color:#9a5b00;font-weight:700;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+
+
+.glow{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle, rgba(200,120,26,.30) 0%, rgba(200,120,26,.12) 35%, rgba(200,120,26,0) 68%)}
+.disc{position:absolute;width:184px;height:184px;border-radius:50%;background:#fff;border:2px solid #e2ded3;box-shadow:0 18px 44px rgba(31,58,107,.16);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.disc img{width:150px;height:150px;display:block}
+.name{position:absolute;left:0;width:1920px;text-align:center;font-family:'EB Garamond',serif;font-weight:600;letter-spacing:-.01em;color:#1f3a6b;white-space:nowrap;line-height:1.05}
+.deva{position:absolute;left:0;width:1920px;text-align:center;font-family:'Noto Serif Devanagari',serif;font-weight:600;color:#9a5b00;white-space:nowrap}
+
+#s7-name{top:398px;font-size:124px}
+#s7-deva{top:544px;font-size:42px}
+#s7-tag{position:absolute;left:0;top:628px;width:1920px;text-align:center;font-family:'EB Garamond',serif;font-weight:600;font-size:52px;color:#1c1b18;white-space:nowrap}
+#s7-tag .acc{color:#9a5b00}
+#s7-rule{position:absolute;left:900px;top:730px;width:120px;height:3px;background:#c8781a;transform-origin:50% 50%}
+#s7-dis{position:absolute;left:0;top:764px;width:1920px;text-align:center;font-size:24px;color:#54524b;white-space:nowrap}
+#s7-help{position:absolute;left:0;top:812px;width:1920px;display:flex;justify-content:center;gap:16px}
+.s7-h{display:flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:999px;background:#fff;border:2px solid #e2ded3;font-size:21px;color:#54524b;white-space:nowrap}
+.s7-h b{color:#1f3a6b}
+#s7-cred{position:absolute;left:0;top:990px;width:1920px;text-align:center;font-size:16px;color:#6b685f;white-space:nowrap}
+
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div id="s7-glow" class="glow" style="left:580px;top:-100px"></div>
+    <div id="s7-disc" class="disc" style="left:868px;top:188px"><img src="assets/img/logo.png" alt="" /></div>
+    <div id="s7-name" class="name"><span class="l">N</span><span class="l">y</span><span class="l">a</span><span class="l">y</span><span class="l">&nbsp;</span><span class="l">S</span><span class="l">a</span><span class="l">h</span><span class="l">a</span><span class="l">y</span><span class="l">a</span><span class="l">k</span></div>
+    <div id="s7-deva" class="deva">न्याय सहायक</div>
+    <div id="s7-tag"><span class="w">Indian</span> <span class="w">law,</span> <span class="w">explained</span> <span class="w">and</span> <span class="w acc">cited.</span></div>
+    <div id="s7-rule"></div>
+    <div id="s7-dis">General legal information, not legal advice.</div>
+    <div id="s7-help"><div class="s7-h">Free legal aid <b>15100</b></div><div class="s7-h">Emergency <b>112</b></div></div>
+    <div id="s7-cred">Music: Sascha Ende, ende.app (CC BY 4.0) · Voice: Kokoro</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 80.75s (strong cue) - end card lands on the cut
+    tl.fromTo("#s7-glow", { opacity: 0, scale: 0.6 }, { opacity: 0.8, scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+    tl.fromTo("#s7-disc", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.02);
+    tl.fromTo("#s7-name .l", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, stagger: 0.045, ease: "power3.out" }, 0.6);  // "Nyay Sahayak"
+    tl.fromTo("#s7-deva", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.3);
+    tl.fromTo("#s7-tag .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.13, ease: "power2.out" }, 2.0);  // "Indian law, explained and cited."
+    tl.fromTo("#s7-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 3.6);
+    tl.fromTo("#s7-dis", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 3.9);
+    tl.fromTo("#s7-help .s7-h", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: "expo.out" }, 4.3);
+    tl.fromTo("#s7-cred", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 4.9);
+    // audio-reactive: music RMS (0.1s steps) -> glow presence
+    tl.to("#s7-glow", { opacity: 0.857, scale: 1.029, duration: 0.1, ease: "none" }, 1.00);
+    tl.to("#s7-glow", { opacity: 1.000, scale: 1.060, duration: 0.1, ease: "none" }, 1.10);
+    tl.to("#s7-glow", { opacity: 0.823, scale: 1.021, duration: 0.1, ease: "none" }, 1.20);
+    tl.to("#s7-glow", { opacity: 0.685, scale: 0.991, duration: 0.1, ease: "none" }, 1.30);
+    tl.to("#s7-glow", { opacity: 0.809, scale: 1.018, duration: 0.1, ease: "none" }, 1.40);
+    tl.to("#s7-glow", { opacity: 0.854, scale: 1.028, duration: 0.1, ease: "none" }, 1.50);
+    tl.to("#s7-glow", { opacity: 0.814, scale: 1.019, duration: 0.1, ease: "none" }, 1.60);
+    tl.to("#s7-glow", { opacity: 0.936, scale: 1.046, duration: 0.1, ease: "none" }, 1.70);
+    tl.to("#s7-glow", { opacity: 0.788, scale: 1.014, duration: 0.1, ease: "none" }, 1.80);
+    tl.to("#s7-glow", { opacity: 0.843, scale: 1.026, duration: 0.1, ease: "none" }, 1.90);
+    tl.to("#s7-glow", { opacity: 0.971, scale: 1.054, duration: 0.1, ease: "none" }, 2.00);
+    tl.to("#s7-glow", { opacity: 0.943, scale: 1.048, duration: 0.1, ease: "none" }, 2.10);
+    tl.to("#s7-glow", { opacity: 1.000, scale: 1.060, duration: 0.1, ease: "none" }, 2.20);
+    tl.to("#s7-glow", { opacity: 0.869, scale: 1.031, duration: 0.1, ease: "none" }, 2.30);
+    tl.to("#s7-glow", { opacity: 0.866, scale: 1.031, duration: 0.1, ease: "none" }, 2.40);
+    tl.to("#s7-glow", { opacity: 0.684, scale: 0.991, duration: 0.1, ease: "none" }, 2.50);
+    tl.to("#s7-glow", { opacity: 0.702, scale: 0.995, duration: 0.1, ease: "none" }, 2.60);
+    tl.to("#s7-glow", { opacity: 0.810, scale: 1.019, duration: 0.1, ease: "none" }, 2.70);
+    tl.to("#s7-glow", { opacity: 0.881, scale: 1.034, duration: 0.1, ease: "none" }, 2.80);
+    tl.to("#s7-glow", { opacity: 0.713, scale: 0.997, duration: 0.1, ease: "none" }, 2.90);
+    tl.to("#s7-glow", { opacity: 0.597, scale: 0.972, duration: 0.1, ease: "none" }, 3.00);
+    tl.to("#s7-glow", { opacity: 0.521, scale: 0.955, duration: 0.1, ease: "none" }, 3.10);
+    tl.to("#s7-glow", { opacity: 0.651, scale: 0.984, duration: 0.1, ease: "none" }, 3.20);
+    tl.to("#s7-glow", { opacity: 0.952, scale: 1.049, duration: 0.1, ease: "none" }, 3.30);
+    tl.to("#s7-glow", { opacity: 0.723, scale: 1.000, duration: 0.1, ease: "none" }, 3.40);
+    tl.to("#s7-glow", { opacity: 0.682, scale: 0.991, duration: 0.1, ease: "none" }, 3.50);
+    tl.to("#s7-glow", { opacity: 0.868, scale: 1.031, duration: 0.1, ease: "none" }, 3.60);
+    tl.to("#s7-glow", { opacity: 0.914, scale: 1.041, duration: 0.1, ease: "none" }, 3.70);
+    tl.to("#s7-glow", { opacity: 0.943, scale: 1.048, duration: 0.1, ease: "none" }, 3.80);
+    tl.to("#s7-glow", { opacity: 0.852, scale: 1.028, duration: 0.1, ease: "none" }, 3.90);
+    tl.to("#s7-glow", { opacity: 0.737, scale: 1.003, duration: 0.1, ease: "none" }, 4.00);
+    tl.to("#s7-glow", { opacity: 0.795, scale: 1.015, duration: 0.1, ease: "none" }, 4.10);
+    tl.to("#s7-glow", { opacity: 0.930, scale: 1.045, duration: 0.1, ease: "none" }, 4.20);
+    tl.to("#s7-glow", { opacity: 0.771, scale: 1.010, duration: 0.1, ease: "none" }, 4.30);
+    tl.to("#s7-glow", { opacity: 0.971, scale: 1.054, duration: 0.1, ease: "none" }, 4.40);
+    tl.to("#s7-glow", { opacity: 0.871, scale: 1.032, duration: 0.1, ease: "none" }, 4.50);
+    tl.to("#s7-glow", { opacity: 0.922, scale: 1.043, duration: 0.1, ease: "none" }, 4.60);
+    tl.to("#s7-glow", { opacity: 0.824, scale: 1.022, duration: 0.1, ease: "none" }, 4.70);
+    tl.to("#s7-glow", { opacity: 0.614, scale: 0.976, duration: 0.1, ease: "none" }, 4.80);
+    tl.to("#s7-glow", { opacity: 0.756, scale: 1.007, duration: 0.1, ease: "none" }, 4.90);
+    tl.to("#s7-glow", { opacity: 0.856, scale: 1.029, duration: 0.1, ease: "none" }, 5.00);
+    tl.to("#s7-glow", { opacity: 0.865, scale: 1.031, duration: 0.1, ease: "none" }, 5.10);
+    tl.to("#s7-glow", { opacity: 0.879, scale: 1.034, duration: 0.1, ease: "none" }, 5.20);
+    tl.to("#s7-glow", { opacity: 0.993, scale: 1.058, duration: 0.1, ease: "none" }, 5.30);
+    tl.to("#s7-glow", { opacity: 1.000, scale: 1.060, duration: 0.1, ease: "none" }, 5.40);
+    tl.to("#s7-glow", { opacity: 1.000, scale: 1.060, duration: 0.1, ease: "none" }, 5.50);
+    tl.to("#s7-glow", { opacity: 0.788, scale: 1.014, duration: 0.1, ease: "none" }, 5.60);
+    tl.to("#s7-glow", { opacity: 0.671, scale: 0.988, duration: 0.1, ease: "none" }, 5.70);
+    tl.to("#s7-glow", { opacity: 0.899, scale: 1.038, duration: 0.1, ease: "none" }, 5.80);
+    tl.to("#s7-glow", { opacity: 0.928, scale: 1.044, duration: 0.1, ease: "none" }, 5.90);
+    tl.to("#s7-glow", { opacity: 0.920, scale: 1.042, duration: 0.1, ease: "none" }, 6.00);
+    tl.to("#s7-glow", { opacity: 0.856, scale: 1.029, duration: 0.1, ease: "none" }, 6.10);
+    tl.to("#s7-glow", { opacity: 0.748, scale: 1.005, duration: 0.1, ease: "none" }, 6.20);
+    tl.to("#s7-glow", { opacity: 0.868, scale: 1.031, duration: 0.1, ease: "none" }, 6.30);
+    tl.to("#s7-glow", { opacity: 0.965, scale: 1.052, duration: 0.1, ease: "none" }, 6.40);
+    tl.to("#s7-glow", { opacity: 1.000, scale: 1.060, duration: 0.1, ease: "none" }, 6.50);
+    tl.to("#s7-glow", { opacity: 1.000, scale: 1.060, duration: 0.1, ease: "none" }, 6.60);
+    tl.to("#s7-glow", { opacity: 0.798, scale: 1.016, duration: 0.1, ease: "none" }, 6.70);
+    tl.to("#s7-glow", { opacity: 0.656, scale: 0.985, duration: 0.1, ease: "none" }, 6.80);
+    tl.to("#s7-glow", { opacity: 0.723, scale: 1.000, duration: 0.1, ease: "none" }, 6.90);
+    tl.to("#s7-glow", { opacity: 0.813, scale: 1.019, duration: 0.1, ease: "none" }, 7.00);
+    tl.to("#s7-glow", { opacity: 0.977, scale: 1.055, duration: 0.1, ease: "none" }, 7.10);
+    tl.to("#s7-glow", { opacity: 0.862, scale: 1.030, duration: 0.1, ease: "none" }, 7.20);
+    tl.to("#s7-glow", { opacity: 0.853, scale: 1.028, duration: 0.1, ease: "none" }, 7.30);
+    tl.to("#s7-glow", { opacity: 0.840, scale: 1.025, duration: 0.1, ease: "none" }, 7.40);
+    tl.to("#s7-glow", { opacity: 0.885, scale: 1.035, duration: 0.1, ease: "none" }, 7.50);
+    tl.to("#s7-glow", { opacity: 0.851, scale: 1.027, duration: 0.1, ease: "none" }, 7.60);
+    tl.to("#s7-glow", { opacity: 0.922, scale: 1.043, duration: 0.1, ease: "none" }, 7.70);
+    tl.to("#s7-glow", { opacity: 0.794, scale: 1.015, duration: 0.1, ease: "none" }, 7.80);
+    tl.to("#s7-glow", { opacity: 0.796, scale: 1.015, duration: 0.1, ease: "none" }, 7.90);
+    tl.to("#s7-glow", { opacity: 0.828, scale: 1.022, duration: 0.1, ease: "none" }, 8.00);
+    tl.to("#s7-glow", { opacity: 0.816, scale: 1.020, duration: 0.1, ease: "none" }, 8.10);
+    tl.to("#s7-glow", { opacity: 0.948, scale: 1.049, duration: 0.1, ease: "none" }, 8.20);
+    tl.to("#s7-glow", { opacity: 0.821, scale: 1.021, duration: 0.1, ease: "none" }, 8.30);
+    tl.to("#s7-glow", { opacity: 0.777, scale: 1.011, duration: 0.1, ease: "none" }, 8.40);
+    tl.to("#s7-glow", { opacity: 0.874, scale: 1.033, duration: 0.1, ease: "none" }, 8.50);
+
+    window.__timelines["s7"] = tl;
+  </script>
+</template>
