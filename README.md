@@ -9,12 +9,12 @@ General legal information, not legal advice.
 
 ## Video overview
 
-[![Nyay Sahayak: Indian law, explained and cited (89 s video)](brag-output/brag.jpg)](brag-output/README.md)
+[![Nyay Sahayak: Indian law, explained and cited (89 s video)](brag-output/brag.jpg)](brag-output/brag.mp4)
 
 An 89-second narrated tour: the new criminal laws, a cited answer to a real question, how
-answers stay grounded, the IPC → BNS converter, and the tools for courts. The video source
-(scenes, narration script, build script) lives in [`brag-output/`](brag-output/README.md); the
-rendered MP4 is not stored in git, so render it locally with the steps there.
+answers stay grounded, the IPC → BNS converter, and the tools for courts.
+[Watch `brag-output/brag.mp4`](brag-output/brag.mp4) · how it's made and edited:
+[`brag-output/README.md`](brag-output/README.md).
 
 ## Modules
 

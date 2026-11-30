@@ -5,7 +5,7 @@
 
 | Path | What it is |
 | --- | --- |
-| `brag.mp4`, `brag.jpg` | Rendered video (not in git, see below) and its poster (also frame 0) |
+| `brag.mp4`, `brag.jpg` | Rendered video and its poster (the poster is also frame 0) |
 | `brag-plan.md` | Storyboard, narration script, audio direction |
 | `composition-brief.md` | Look, sources and the facts each scene was checked against |
 | `share-copy.txt` | Caption for posting the video |
@@ -26,10 +26,17 @@ and `composition/compositions/*.html`.
   Below, `hf` means `node <skills>/hyperframes/scripts/plugin-cli.mjs --cli-version 0.9.88`.
 - For new narration: `pip install --user kokoro-onnx soundfile`
 
-## After a fresh clone: restore the media
+## Binary files
 
-The rendered video, the narration WAVs and the music track are git-ignored to keep pushes small.
-Recreate them before rendering:
+The corporate proxy blocks `git push` of binary files, so binaries are added through GitHub's
+web upload (**Add file → Upload files**) at the same paths they have here:
+
+- `brag-output/brag.mp4`, `brag-output/brag.jpg`: the video and its poster (linked from the
+  project README)
+- `brag-output/composition/assets/` (`sfx/`, `fonts/`, `img/`, `vendor/`, `music/`, `voice/`):
+  needed to re-render
+
+If `assets/music/` or `assets/voice/` is missing, recreate them:
 
 ```bash
 cd brag-output/composition
@@ -44,7 +51,7 @@ done
 
 Compare each clip's length (`ffprobe assets/voice/sceneN.wav`) with the voice durations in `SCENES`
 at the top of `work/build.py` (12.480, 8.768, 13.909, 14.336, 8.000, 12.544, 3.392 s); if one
-differs, retime that scene as described under "Changing narration". Then render as below.
+differs, retime that scene as described under "Changing narration".
 
 ## Change and re-render
 

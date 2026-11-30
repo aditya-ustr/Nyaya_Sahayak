@@ -7,10 +7,3 @@ work/check.json
 work/check.err
 work/render.log
 work/verify/
-
-# Large media, kept out of git (the corporate proxy blocks big pushes); regenerate locally:
-#   rendered video -> hf render (see README.md); narration -> hf tts per narration/sN.txt;
-#   music -> copy from the brag skill's assets/music/
-brag.mp4
-composition/assets/voice/*.wav
-composition/assets/music/*.mp3
