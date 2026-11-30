@@ -34,6 +34,11 @@ if [ -f "$ENV_FILE" ]; then
 fi
 if [ -z "${OPENAI_API_KEY:-}" ]; then
   echo "Warning: OPENAI_API_KEY is not set (create $ENV_FILE or export it)." >&2
+  echo "         Library, search, converter and readiness still work; AI answers will not." >&2
+elif [ ! -f knowledge/index/meta.json ]; then
+  # One-time (~1-2 min): embed the corpus for semantic search. BM25 works without it.
+  echo "Building the semantic-search index (one time)..."
+  python -m scripts.build_vector_index || echo "Index build failed; continuing with keyword search." >&2
 fi
 
 exec python -m uvicorn app:app --reload --port "$PORT"

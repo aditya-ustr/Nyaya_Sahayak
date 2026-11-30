@@ -1,7 +1,7 @@
 """Compose prompt, model-call, and response-format helpers into an agent."""
 
 import os
-from typing import Any, BinaryIO, Callable, Mapping, Optional, Sequence, Union
+from typing import Any, BinaryIO, Callable, Iterator, Mapping, Optional, Sequence, Union
 
 from agentic.agent_dialog_interaction import DialogAgent
 from agentic.framework_func import DialogFunc
@@ -69,6 +69,26 @@ class AgentOrchestrator:
             "usage": reasoner_result["usage"],
             "time_taken": reasoner_result["model_time_taken"],
         }
+
+    def stream_inference(
+        self,
+        user_query: Any,
+        gpt_token: Optional[str],
+        extra_inputs: Optional[Mapping[str, Any]] = None,
+        stream_func: Callable[..., Iterator[str]] = DialogFunc.stream_func6_luna,
+    ) -> Iterator[str]:
+        """Stream the answer for one prompt as text deltas."""
+        if self.dialog_agent is None:
+            raise RuntimeError("This orchestrator is configured for image generation.")
+        search_output: dict[str, Any] = {"search_context": None}
+        if extra_inputs:
+            search_output["extra_inputs"] = dict(extra_inputs)
+        yield from self.dialog_agent.stream(
+            user_query=user_query,
+            search_output=search_output,
+            gpt_token=gpt_token,
+            stream_func=stream_func,
+        )
 
     def forward(
         self,

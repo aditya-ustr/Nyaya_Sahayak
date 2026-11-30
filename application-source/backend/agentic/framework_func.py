@@ -20,6 +20,12 @@ class DialogFunc():
                                   is_json_response=is_json_response, tools=tools,
                                   api_token=api_token, reasoning_effort=reasoning_effort)
 
+    def stream_func6_luna(context_prompt, max_tokens=4096, api_token=None,
+                          reasoning_effort=None, temperature=0, top_p=1):
+        return Gpt6Luna().stream(context_prompt=context_prompt, max_tokens=max_tokens,
+                                 api_token=api_token, reasoning_effort=reasoning_effort,
+                                 temperature=temperature, top_p=top_p)
+
     ### GPT Image ###
 
     def get_func_image_25_flare(images, prompt, size="768x1024", quality="low",
@@ -51,4 +57,4 @@ class DialogFunc():
         pass
 
     def get_key():
-        return DialogFunc.openai_key
+        return os.environ.get("OPENAI_API_KEY") or DialogFunc.openai_key

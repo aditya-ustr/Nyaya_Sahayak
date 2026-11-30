@@ -20,7 +20,7 @@ ENV/
 .env.*
 !.env.example
 
-# Generated application output and rendered graph images
+# Generated application output (SQLite DB) and rendered graph images
 application-source/outputs/*
 !application-source/outputs/.gitkeep
 application-source/data/agent_graphs/*.png
@@ -46,3 +46,6 @@ node_modules/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Semantic-search index (rebuilt with: python -m scripts.build_vector_index)
+application-source/backend/knowledge/index/

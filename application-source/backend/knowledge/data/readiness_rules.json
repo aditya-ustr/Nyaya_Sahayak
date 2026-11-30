@@ -1,0 +1,282 @@
+{
+  "_about": "Deterministic compliance rules used by the Case Readiness engine. Each case type lists the documents a filing normally needs (critical items carry most of the score) and procedural checks. Requirements vary by court and state rules; these are a general checklist, not a substitute for the court's own filing rules.",
+  "case_types": [
+    {
+      "id": "cheque_bounce",
+      "label": "Cheque bounce complaint (NI Act s.138)",
+      "forum": "Judicial Magistrate First Class where the payee's bank branch is located (NI Act s.142(2))",
+      "law": ["ni_act_1881:138", "ni_act_1881:142", "ni_act_1881:143A", "ni_act_1881:147"],
+      "documents": [
+        {"id": "original_cheque", "label": "Original dishonoured cheque", "critical": true, "weight": 15},
+        {"id": "return_memo", "label": "Bank return / dishonour memo", "critical": true, "weight": 15},
+        {"id": "demand_notice", "label": "Copy of statutory demand notice (sent within 30 days of the memo)", "critical": true, "weight": 15},
+        {"id": "postal_proof", "label": "Postal receipt and tracking / AD card proving service of notice", "critical": true, "weight": 10},
+        {"id": "complaint", "label": "Signed complaint under s.138 with list of witnesses", "critical": true, "weight": 10},
+        {"id": "evidence_affidavit", "label": "Affidavit of evidence (s.145)", "critical": false, "weight": 8},
+        {"id": "underlying_debt", "label": "Proof of legally enforceable debt (invoice, loan agreement, ledger)", "critical": false, "weight": 8},
+        {"id": "reply_notice", "label": "Drawer's reply to notice, if any", "critical": false, "weight": 3},
+        {"id": "authorisation", "label": "Board resolution / authority letter (if complainant is a company)", "critical": false, "weight": 4},
+        {"id": "vakalatnama", "label": "Vakalatnama", "critical": false, "weight": 6},
+        {"id": "court_fee", "label": "Court fee paid", "critical": false, "weight": 6}
+      ],
+      "date_checks": [
+        {"id": "notice_within_30", "label": "Demand notice sent within 30 days of receiving the return memo", "from": "memo_date", "to": "notice_date", "max_days": 30, "critical": true},
+        {"id": "complaint_window", "label": "Complaint filed within one month after the 15-day payment period expired", "from": "notice_served_date", "to": "filing_date", "min_days": 16, "max_days": 45, "critical": true}
+      ],
+      "date_fields": [
+        {"id": "memo_date", "label": "Date of return memo"},
+        {"id": "notice_date", "label": "Date demand notice was sent"},
+        {"id": "notice_served_date", "label": "Date notice was served on drawer"},
+        {"id": "filing_date", "label": "Date of filing / proposed filing"}
+      ]
+    },
+    {
+      "id": "consumer_complaint",
+      "label": "Consumer complaint (Consumer Protection Act, 2019)",
+      "forum": "District Commission (up to ₹50 lakh), State Commission (₹50 lakh–₹2 crore) or National Commission (above ₹2 crore), by value of goods/services paid; e-filing on e-Daakhil",
+      "law": ["cpa_2019:35", "cpa_2019:34", "cpa_2019:69"],
+      "documents": [
+        {"id": "complaint", "label": "Complaint with facts, deficiency and relief claimed", "critical": true, "weight": 18},
+        {"id": "affidavit", "label": "Supporting affidavit", "critical": true, "weight": 12},
+        {"id": "purchase_proof", "label": "Invoice / receipt / booking proof", "critical": true, "weight": 15},
+        {"id": "deficiency_proof", "label": "Proof of defect or deficiency (photos, reports, job cards)", "critical": true, "weight": 12},
+        {"id": "correspondence", "label": "Complaints made to the seller / service provider and replies", "critical": false, "weight": 8},
+        {"id": "legal_notice", "label": "Legal notice to opposite party (recommended)", "critical": false, "weight": 6},
+        {"id": "index", "label": "Index and paginated annexures", "critical": false, "weight": 5},
+        {"id": "fee", "label": "Prescribed fee paid", "critical": false, "weight": 6},
+        {"id": "copies", "label": "Copies for each opposite party", "critical": false, "weight": 6},
+        {"id": "delay_application", "label": "Condonation of delay application (only if filing after 2 years)", "critical": false, "weight": 0, "conditional": true}
+      ],
+      "date_checks": [
+        {"id": "limitation_2y", "label": "Filed within 2 years of the cause of action (s.69)", "from": "cause_of_action_date", "to": "filing_date", "max_days": 730, "critical": true}
+      ],
+      "date_fields": [
+        {"id": "cause_of_action_date", "label": "Date of defect / deficiency"},
+        {"id": "filing_date", "label": "Date of filing / proposed filing"}
+      ]
+    },
+    {
+      "id": "regular_bail",
+      "label": "Regular bail application (BNSS s.480 / s.483)",
+      "forum": "Magistrate (s.480), or Sessions Court / High Court (s.483)",
+      "law": ["bnss_2023:478", "bnss_2023:480", "bnss_2023:483", "bnss_2023:479"],
+      "documents": [
+        {"id": "application", "label": "Bail application with grounds", "critical": true, "weight": 18},
+        {"id": "fir_copy", "label": "Certified copy of FIR", "critical": true, "weight": 15},
+        {"id": "arrest_memo", "label": "Arrest memo / remand order", "critical": true, "weight": 12},
+        {"id": "custody_certificate", "label": "Custody certificate (period already undergone)", "critical": false, "weight": 8},
+        {"id": "previous_orders", "label": "Copies of earlier bail orders, if any", "critical": false, "weight": 8},
+        {"id": "no_other_application_affidavit", "label": "Affidavit that no other bail application is pending", "critical": true, "weight": 10},
+        {"id": "surety", "label": "Surety documents (surety's identity and property / income proof)", "critical": false, "weight": 10},
+        {"id": "chargesheet", "label": "Copy of charge-sheet (if filed)", "critical": false, "weight": 7},
+        {"id": "medical", "label": "Medical records (if seeking bail on health grounds)", "critical": false, "weight": 4},
+        {"id": "vakalatnama", "label": "Vakalatnama signed in custody", "critical": false, "weight": 8}
+      ],
+      "date_checks": [],
+      "date_fields": [
+        {"id": "arrest_date", "label": "Date of arrest"}
+      ]
+    },
+    {
+      "id": "anticipatory_bail",
+      "label": "Anticipatory bail (BNSS s.482)",
+      "forum": "Court of Session or High Court",
+      "law": ["bnss_2023:482"],
+      "documents": [
+        {"id": "application", "label": "Anticipatory bail application with apprehension of arrest explained", "critical": true, "weight": 20},
+        {"id": "fir_or_complaint", "label": "Copy of FIR / complaint / notice showing apprehension", "critical": true, "weight": 18},
+        {"id": "affidavit", "label": "Supporting affidavit", "critical": true, "weight": 12},
+        {"id": "no_other_application_affidavit", "label": "Declaration of other applications filed", "critical": true, "weight": 10},
+        {"id": "antecedents", "label": "Details of criminal antecedents (or declaration of none)", "critical": false, "weight": 10},
+        {"id": "supporting_docs", "label": "Documents showing false implication / civil nature of dispute", "critical": false, "weight": 15},
+        {"id": "vakalatnama", "label": "Vakalatnama", "critical": false, "weight": 8},
+        {"id": "court_fee", "label": "Court fee", "critical": false, "weight": 7}
+      ],
+      "date_checks": [],
+      "date_fields": []
+    },
+    {
+      "id": "mutual_divorce",
+      "label": "Divorce by mutual consent (HMA s.13B)",
+      "forum": "Family Court where the marriage was solemnised, the respondent resides, or the parties last resided together",
+      "law": ["hma_1955:13B", "hma_1955:19"],
+      "documents": [
+        {"id": "joint_petition", "label": "Joint petition signed by both spouses", "critical": true, "weight": 18},
+        {"id": "marriage_proof", "label": "Marriage certificate / wedding invitation and photographs", "critical": true, "weight": 14},
+        {"id": "separation_proof", "label": "Proof of living separately for at least one year", "critical": true, "weight": 12},
+        {"id": "settlement", "label": "Settlement terms (alimony, stridhan, custody, visitation)", "critical": true, "weight": 14},
+        {"id": "affidavits", "label": "Affidavits of both parties", "critical": true, "weight": 10},
+        {"id": "asset_affidavit", "label": "Affidavit of disclosure of assets and liabilities (Rajnesh v. Neha)", "critical": false, "weight": 8},
+        {"id": "address_proof", "label": "Address proof of both parties", "critical": false, "weight": 6},
+        {"id": "photos", "label": "Recent photographs of both parties", "critical": false, "weight": 4},
+        {"id": "children_docs", "label": "Children's birth certificates (if any)", "critical": false, "weight": 6},
+        {"id": "vakalatnama", "label": "Vakalatnama(s)", "critical": false, "weight": 8}
+      ],
+      "date_checks": [
+        {"id": "separation_1y", "label": "Spouses have lived separately for at least one year before filing", "from": "separation_date", "to": "filing_date", "min_days": 365, "critical": true},
+        {"id": "marriage_1y", "label": "At least one year since marriage (s.14)", "from": "marriage_date", "to": "filing_date", "min_days": 365, "critical": true}
+      ],
+      "date_fields": [
+        {"id": "marriage_date", "label": "Date of marriage"},
+        {"id": "separation_date", "label": "Date of separation"},
+        {"id": "filing_date", "label": "Date of filing / proposed filing"}
+      ]
+    },
+    {
+      "id": "maintenance",
+      "label": "Maintenance petition (BNSS s.144)",
+      "forum": "Family Court / Judicial Magistrate where the applicant or respondent resides",
+      "law": ["bnss_2023:144", "bnss_2023:145"],
+      "documents": [
+        {"id": "petition", "label": "Maintenance petition", "critical": true, "weight": 18},
+        {"id": "relationship_proof", "label": "Proof of marriage / relationship (certificate, photos, birth certificates)", "critical": true, "weight": 15},
+        {"id": "asset_affidavit", "label": "Affidavit of disclosure of assets and liabilities (Rajnesh v. Neha format)", "critical": true, "weight": 15},
+        {"id": "respondent_income", "label": "Evidence of respondent's income (salary slips, ITR, property)", "critical": false, "weight": 12},
+        {"id": "expenses", "label": "Proof of applicant's monthly expenses (rent, school fees, medical)", "critical": false, "weight": 10},
+        {"id": "neglect_proof", "label": "Evidence of neglect or refusal to maintain", "critical": false, "weight": 10},
+        {"id": "interim_application", "label": "Application for interim maintenance", "critical": false, "weight": 10},
+        {"id": "vakalatnama", "label": "Vakalatnama", "critical": false, "weight": 10}
+      ],
+      "date_checks": [],
+      "date_fields": []
+    },
+    {
+      "id": "domestic_violence",
+      "label": "Domestic violence application (DV Act s.12)",
+      "forum": "Judicial Magistrate First Class (directly or through the Protection Officer)",
+      "law": ["dv_act_2005:12", "dv_act_2005:18", "dv_act_2005:19", "dv_act_2005:20", "dv_act_2005:23"],
+      "documents": [
+        {"id": "application", "label": "Application under s.12 in the prescribed form", "critical": true, "weight": 20},
+        {"id": "dir", "label": "Domestic Incident Report from the Protection Officer", "critical": false, "weight": 12},
+        {"id": "affidavit", "label": "Affidavit (needed for ex parte interim orders under s.23)", "critical": true, "weight": 14},
+        {"id": "evidence", "label": "Evidence of abuse (medical records, photos, messages, witnesses)", "critical": true, "weight": 16},
+        {"id": "shared_household", "label": "Proof of shared household", "critical": false, "weight": 10},
+        {"id": "relationship_proof", "label": "Proof of domestic relationship", "critical": true, "weight": 12},
+        {"id": "expenses", "label": "Details of monetary relief sought with proof", "critical": false, "weight": 8},
+        {"id": "vakalatnama", "label": "Vakalatnama (optional; free legal aid available)", "critical": false, "weight": 8}
+      ],
+      "date_checks": [],
+      "date_fields": []
+    },
+    {
+      "id": "motor_accident_claim",
+      "label": "Motor accident compensation claim (MV Act s.166)",
+      "forum": "Motor Accident Claims Tribunal where the accident occurred, the claimant resides or the defendant resides",
+      "law": ["mv_act_1988:166", "mv_act_1988:165", "mv_act_1988:140", "mv_act_1988:161"],
+      "documents": [
+        {"id": "claim_petition", "label": "Claim petition", "critical": true, "weight": 16},
+        {"id": "fir", "label": "Copy of FIR", "critical": true, "weight": 12},
+        {"id": "dar", "label": "Detailed Accident Report (DAR) filed by police", "critical": false, "weight": 10},
+        {"id": "medical", "label": "Medical records, bills and discharge summary", "critical": true, "weight": 14},
+        {"id": "disability", "label": "Disability certificate (if injury caused disability)", "critical": false, "weight": 6},
+        {"id": "death_docs", "label": "Death certificate and post-mortem report (fatal cases)", "critical": false, "weight": 6, "conditional": true},
+        {"id": "income_proof", "label": "Income proof of the injured / deceased", "critical": false, "weight": 10},
+        {"id": "vehicle_docs", "label": "Offending vehicle's RC, insurance policy and driver's licence details", "critical": true, "weight": 12},
+        {"id": "legal_heirs", "label": "Proof of legal heirship (fatal cases)", "critical": false, "weight": 6, "conditional": true},
+        {"id": "vakalatnama", "label": "Vakalatnama", "critical": false, "weight": 8}
+      ],
+      "date_checks": [
+        {"id": "limitation_6m", "label": "Claim filed within six months of the accident (s.166(3))", "from": "accident_date", "to": "filing_date", "max_days": 183, "critical": true}
+      ],
+      "date_fields": [
+        {"id": "accident_date", "label": "Date of accident"},
+        {"id": "filing_date", "label": "Date of filing / proposed filing"}
+      ]
+    },
+    {
+      "id": "civil_recovery",
+      "label": "Civil suit for recovery of money (CPC Order VII / Order XXXVII)",
+      "forum": "Civil court with pecuniary and territorial jurisdiction (where the defendant resides or the cause of action arose)",
+      "law": ["cpc_1908:9", "cpc_1908:20", "cpc_1908:26", "limitation_1963:3"],
+      "documents": [
+        {"id": "plaint", "label": "Plaint with cause of action, valuation and relief", "critical": true, "weight": 18},
+        {"id": "verification", "label": "Verification and statement of truth / affidavit", "critical": true, "weight": 10},
+        {"id": "documents_relied", "label": "Documents relied upon (agreement, invoices, ledger, acknowledgements)", "critical": true, "weight": 16},
+        {"id": "legal_notice", "label": "Pre-suit legal notice and proof of service", "critical": false, "weight": 8},
+        {"id": "court_fee", "label": "Ad valorem court fee", "critical": true, "weight": 12},
+        {"id": "list_of_documents", "label": "List of documents and index", "critical": false, "weight": 6},
+        {"id": "pre_institution_mediation", "label": "Pre-institution mediation report (commercial suits, s.12A Commercial Courts Act)", "critical": false, "weight": 8, "conditional": true},
+        {"id": "process_fee", "label": "Process fee and copies for service on defendants", "critical": false, "weight": 8},
+        {"id": "vakalatnama", "label": "Vakalatnama", "critical": false, "weight": 8}
+      ],
+      "date_checks": [
+        {"id": "limitation_3y", "label": "Suit filed within 3 years of the debt becoming due (Limitation Act, Articles 19-21 of Schedule)", "from": "due_date", "to": "filing_date", "max_days": 1095, "critical": true}
+      ],
+      "date_fields": [
+        {"id": "due_date", "label": "Date the amount became due (or last acknowledgement)"},
+        {"id": "filing_date", "label": "Date of filing / proposed filing"}
+      ]
+    },
+    {
+      "id": "rti_appeal",
+      "label": "RTI first appeal (RTI Act s.19)",
+      "forum": "First Appellate Authority of the public authority",
+      "law": ["rti_2005:19", "rti_2005:7", "rti_2005:6"],
+      "documents": [
+        {"id": "appeal", "label": "First appeal memo with grounds", "critical": true, "weight": 25},
+        {"id": "rti_application", "label": "Copy of original RTI application", "critical": true, "weight": 20},
+        {"id": "fee_proof", "label": "Proof of RTI fee payment (or BPL certificate)", "critical": false, "weight": 10},
+        {"id": "pio_reply", "label": "PIO's reply (or note that no reply was received)", "critical": true, "weight": 20},
+        {"id": "postal_proof", "label": "Proof of dispatch / online acknowledgement", "critical": false, "weight": 15},
+        {"id": "id_note", "label": "Applicant's contact address", "critical": false, "weight": 10}
+      ],
+      "date_checks": [
+        {"id": "appeal_30d", "label": "Appeal filed within 30 days of the reply or of the deadline for reply", "from": "reply_or_deadline_date", "to": "filing_date", "max_days": 30, "critical": false}
+      ],
+      "date_fields": [
+        {"id": "reply_or_deadline_date", "label": "Date of PIO reply (or 30 days after application)"},
+        {"id": "filing_date", "label": "Date of appeal"}
+      ]
+    },
+    {
+      "id": "writ_petition",
+      "label": "Writ petition (Article 226)",
+      "forum": "High Court having territorial jurisdiction",
+      "law": ["constitution_1950:226", "constitution_1950:227"],
+      "documents": [
+        {"id": "petition", "label": "Writ petition with grounds and prayer", "critical": true, "weight": 16},
+        {"id": "synopsis", "label": "Synopsis and list of dates", "critical": true, "weight": 10},
+        {"id": "affidavit", "label": "Supporting affidavit", "critical": true, "weight": 12},
+        {"id": "impugned_order", "label": "Copy of impugned order / action", "critical": true, "weight": 14},
+        {"id": "annexures", "label": "Annexures, true-typed and paginated", "critical": false, "weight": 10},
+        {"id": "representation", "label": "Representation made to the authority (exhaustion of remedies)", "critical": false, "weight": 8},
+        {"id": "interim_application", "label": "Interim relief application (if needed)", "critical": false, "weight": 6},
+        {"id": "court_fee", "label": "Court fee", "critical": false, "weight": 8},
+        {"id": "vakalatnama", "label": "Vakalatnama", "critical": false, "weight": 8},
+        {"id": "advance_copy", "label": "Advance copy served on government counsel", "critical": false, "weight": 8}
+      ],
+      "date_checks": [],
+      "date_fields": []
+    },
+    {
+      "id": "posh_complaint",
+      "label": "Workplace sexual harassment complaint (POSH Act s.9)",
+      "forum": "Internal Committee of the employer, or the Local Committee of the district",
+      "law": ["posh_2013:9", "posh_2013:11", "posh_2013:13"],
+      "documents": [
+        {"id": "complaint", "label": "Written complaint with incidents, dates and persons involved", "critical": true, "weight": 30},
+        {"id": "evidence", "label": "Supporting evidence (messages, emails, witness names)", "critical": true, "weight": 25},
+        {"id": "copies", "label": "Six copies of the complaint (Rule 7)", "critical": false, "weight": 10},
+        {"id": "witness_list", "label": "List of witnesses with addresses", "critical": false, "weight": 15},
+        {"id": "delay_reasons", "label": "Reasons for delay (if beyond 3 months)", "critical": false, "weight": 0, "conditional": true},
+        {"id": "interim_request", "label": "Request for interim relief (transfer, leave)", "critical": false, "weight": 20}
+      ],
+      "date_checks": [
+        {"id": "within_3m", "label": "Complaint within 3 months of the last incident (extendable by 3 months for reasons)", "from": "last_incident_date", "to": "filing_date", "max_days": 92, "critical": false}
+      ],
+      "date_fields": [
+        {"id": "last_incident_date", "label": "Date of last incident"},
+        {"id": "filing_date", "label": "Date of complaint"}
+      ]
+    }
+  ],
+  "procedural_checks": [
+    {"id": "signed_verified", "label": "Pleadings signed and verified by the party", "weight": 6, "risk": 0.10},
+    {"id": "notarised", "label": "Affidavits sworn / notarised", "weight": 5, "risk": 0.08},
+    {"id": "paginated", "label": "Paper book indexed and paginated", "weight": 3, "risk": 0.04},
+    {"id": "served_opposite_party", "label": "Copies served on the opposite party / advance copy given", "weight": 6, "risk": 0.14},
+    {"id": "translations", "label": "Translations filed for documents not in the court language", "weight": 3, "risk": 0.06},
+    {"id": "witnesses_ready", "label": "Witnesses identified and available for the next date", "weight": 4, "risk": 0.12},
+    {"id": "counsel_available", "label": "Counsel confirmed for the hearing date", "weight": 3, "risk": 0.12}
+  ]
+}

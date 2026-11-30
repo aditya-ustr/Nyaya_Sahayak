@@ -3,6 +3,7 @@ pydantic==2.14.0
 langgraph==1.2.14
 fastapi==0.143.0
 uvicorn==0.54.0
-
-# Tests (fastapi.testclient.TestClient)
-httpx==0.28.1
+httpx==0.28.1            # Indian Kanoon connector; also used by fastapi.testclient
+numpy==2.5.5             # dense-vector (semantic) search
+pypdf==7.2.0             # PDF text extraction for uploaded case files
+python-multipart==0.0.32 # file uploads

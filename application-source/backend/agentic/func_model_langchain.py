@@ -7,7 +7,7 @@ from contextlib import ExitStack
 from enum import Enum
 from pathlib import Path
 from time import perf_counter
-from typing import Any, BinaryIO, Dict, List, Mapping, Optional, Sequence, Type, Union
+from typing import Any, BinaryIO, Dict, Iterator, List, Mapping, Optional, Sequence, Type, Union
 
 from openai import (
     APIConnectionError,
@@ -23,7 +23,7 @@ from openai import (
 from pydantic import BaseModel
 
 from orchestration.architecture.singleton import Singleton
-from orchestration.logger import logger
+from orchestration.logger.logger import logger
 
 __all__ = [
     "Gpt",
@@ -36,7 +36,7 @@ __all__ = [
     "classify_llm_error",
 ]
 
-_REQUEST_TIMEOUT_SECONDS = 60.0
+_REQUEST_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "180"))
 
 
 class ErrorCategory(Enum):
@@ -237,13 +237,13 @@ class GptPost(Gpt):
             finally:
                 time_taken = perf_counter() - call_started_at
 
-            response_data = response.model_dump(mode="json")
+            response_data = response.model_dump(mode="json", warnings=False)
             if not response.choices:
                 raise _InvalidModelResponseError(
                     "The model response contained no choices."
                 )
             returned_message = response.choices[0].message
-            message = returned_message.model_dump(mode="json")
+            message = returned_message.model_dump(mode="json", warnings=False)
             answer = returned_message.content or ""
             tool_calls = [
                 tool_call.model_dump(mode="json")
@@ -290,6 +290,53 @@ class GptPost(Gpt):
             structured_output=structured_output,
             time_taken=time_taken,
         )
+
+    def stream(
+        self,
+        context_prompt: Mapping[str, Any],
+        max_tokens: int,
+        api_token: Optional[str] = None,
+        reasoning_effort: Optional[str] = None,
+        temperature: float = 0,
+        top_p: float = 1,
+    ) -> Iterator[str]:
+        """Yield answer text deltas as the model produces them.
+
+        Raises ``RuntimeError`` with a normalised category on failure so the
+        API layer can report it without leaking provider details.
+        """
+        api_token = api_token or os.getenv("OPENAI_API_KEY") or os.getenv(
+            "AZURE_OPENAI_API_KEY"
+        )
+        if not api_token:
+            raise RuntimeError("LLM invocation failed: authentication (no API key configured)")
+        messages = _build_messages(context_prompt["template"], context_prompt["prompt"])
+        payload: Dict[str, Any] = {
+            "model": self.llm_name,
+            "messages": messages,
+            "max_completion_tokens": max_tokens,
+            "top_p": top_p,
+            "stream": True,
+        }
+        if self.supports_temperature:
+            payload["temperature"] = temperature
+        if reasoning_effort:
+            payload["reasoning_effort"] = reasoning_effort
+        try:
+            with self._client(api_token) as client:
+                for chunk in client.chat.completions.create(**payload):
+                    if not chunk.choices:
+                        continue
+                    delta = chunk.choices[0].delta
+                    if delta is not None and delta.content:
+                        yield delta.content
+        except (APIError, TypeError, ValueError) as error:
+            details = classify_llm_error(error)
+            message = f"LLM invocation failed: {details.category.value}"
+            if details.http_status_code is not None:
+                message += f" (HTTP {details.http_status_code})"
+            logger.error("%s: %s", message, details.message)
+            raise RuntimeError(message) from error
 
 class GptImagePost(Gpt):
     """Invoke the image-generation and image-editing API."""
@@ -521,7 +568,7 @@ class Gpt6Luna(GptPost):
 
     def __init__(self) -> None:
         super().__init__(
-            llm_name="gpt-6-luna",
+            llm_name=os.getenv("LLM_MODEL", "gpt-6-luna"),
             api_version=os.getenv("LLM_API_VERSION", "v1"),
             api_base=(
                 os.getenv("LLM_GATEWAY_BASE_URL")

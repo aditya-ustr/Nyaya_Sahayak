@@ -1,7 +1,7 @@
 """Execute a prompt through a configured model function."""
 
 import time
-from typing import Any, Callable, Mapping, Optional, Sequence
+from typing import Any, Callable, Iterator, Mapping, Optional, Sequence
 
 
 class DialogAgent:
@@ -105,3 +105,21 @@ class DialogAgent:
             "usage": transformer_out.usage,
             "model_time_taken": transformer_out.time_taken,
         }
+
+    def stream(
+        self,
+        user_query: Any,
+        search_output: Mapping[str, Any],
+        gpt_token: Optional[str],
+        stream_func: Callable[..., Iterator[str]],
+    ) -> Iterator[str]:
+        """Build the prompt and yield the model's answer as text deltas."""
+        context_prompt = self.prompt_func(user_query, relevant_items=search_output)
+        call_kwargs: dict[str, Any] = {
+            "context_prompt": context_prompt,
+            "max_tokens": self.max_tokens,
+            "api_token": gpt_token,
+        }
+        if self.reasoning_effort is not None:
+            call_kwargs["reasoning_effort"] = self.reasoning_effort
+        yield from stream_func(**call_kwargs)
